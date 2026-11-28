@@ -3,7 +3,7 @@ import { collections } from "../products.js";
 import { guideArt } from "../guides/art.js";
 import { SITE, amazonTagFor } from "../site.js";
 import { pageUrl } from "../sitemap.js";
-import { placementBounty } from "../bounties.js";
+import { bountyCountFor } from "../bounties.js";
 
 const GUIDES = [
   {
@@ -205,8 +205,8 @@ for (const guide of GUIDES) {
   // checks whichever setting is live. `tag=X&` and `tag=X"` both end a
   // parameter, so a tag that is a prefix of another cannot count twice.
   const expectedTag = amazonTagFor(guide.slug);
-  // A guide in PLACEMENTS also carries one bounty link, tagged the same way.
-  const bountyLinks = placementBounty(guide.slug) ? 1 : 0;
+  // Each bounty callout on a guide adds one link, tagged the same way.
+  const bountyLinks = bountyCountFor(guide.slug);
   const foundBounties = count("data-amazon-bounty=");
   if (foundBounties !== bountyLinks) fail(`expected ${bountyLinks} bounty callout link(s), found ${foundBounties}`);
   const tagged = count(`tag=${expectedTag}"`) + count(`tag=${expectedTag}&amp;`);

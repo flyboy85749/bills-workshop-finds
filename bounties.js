@@ -4,8 +4,8 @@ import { amazonTagFor } from "./site.js";
   Amazon Associates bounty callouts.
 
   A bounty pays a flat fee when a reader signs up for an Amazon program
-  (a Prime or Audible free trial) through a tagged link, whether or not they
-  buy anything. Associates Central → Promotions → Bounty Events lists the
+  (a Prime or Audible free trial) or buys one (an Audible gift membership)
+  through a tagged link. Associates Central → Promotions → Bounty Events lists the
   programs, their landing pages and rates.
 
   Rules that shape this file:
@@ -17,8 +17,10 @@ import { amazonTagFor } from "./site.js";
   - Trials only pay for readers who are eligible (usually: not already a
     member), so the copy says who the trial is for.
 
-  A guide shows a callout when it is in PLACEMENTS and its page carries
-  <div data-bounty-callout="guide-key"></div>, which the build fills in.
+  Each PLACEMENTS entry is one callout. Its key names the marker the build
+  fills in: <div data-bounty-callout="key"></div>. The key is the guide's
+  own key for its first callout; a second callout on the same guide gets its
+  own key and names its guide with `guide`.
 */
 
 export const BOUNTIES = {
@@ -51,20 +53,32 @@ export const BOUNTIES = {
       "Amazon runs a version of Prime for people aged 18 to 24, priced below regular Prime and starting with a free trial.",
     fine: "For eligible customers aged 18 to 24 who are not current Prime members. Cancel before the trial ends and you are not charged.",
     cta: "Start a Prime for Young Adults trial"
+  },
+  "audible-gift": {
+    url: "https://www.amazon.com/hz/audible/gift-membership-detail",
+    label: "Audible gift membership",
+    eyebrow: "For anyone on this list",
+    heading: "A gift that needs no size: audiobooks",
+    body:
+      "Everyone this page is written for spends hours with their hands busy and their ears free: the crew van, the drive to the airport, the commute, the dog walk. An Audible gift membership gives them a set number of months of audiobooks to choose for themselves, so you do not have to guess what they have already read.",
+    fine: "Gift plans run from one to twelve months. Check the plan details and delivery options on Amazon before buying.",
+    cta: "See Audible gift memberships"
   }
 };
 
 /*
-  Which bounty each guide promotes. A guide not listed here shows none.
-  A value is a bounty key, or { bounty, ...copy } to reword the callout for
-  that guide's reader (eyebrow, heading, body, cta) while keeping the
-  program's link, label and eligibility line.
+  Which callouts each guide shows. A guide not listed here shows none.
+  A value is a bounty key, or { bounty, guide?, ...copy }: `guide` is needed
+  when the key is not the guide's own key (a guide's second callout), and
+  copy (eyebrow, heading, body, cta) rewords the callout for that guide's
+  reader while keeping the program's link, label and eligibility line.
 */
 export const PLACEMENTS = {
   "hotel-room-essentials": "audible-trial",
   "travel-essentials": "audible-trial",
   "adventure-travel-essentials": "audible-trial",
   "holiday-gifts": "prime-trial",
+  "holiday-gifts-audible-gift": { guide: "holiday-gifts", bounty: "audible-gift" },
   "first-apartment-tools": {
     bounty: "prime-young-adult-trial",
     eyebrow: "If you are 18 to 24",
@@ -81,10 +95,21 @@ export const PLACEMENTS = {
   }
 };
 
-/** The bounty key a guide promotes, or undefined. */
-export function placementBounty(guideKey) {
-  const placement = PLACEMENTS[guideKey];
+/** The bounty key a placement promotes, or undefined. */
+export function placementBounty(placementKey) {
+  const placement = PLACEMENTS[placementKey];
   return typeof placement === "string" ? placement : placement?.bounty;
+}
+
+/** The guide a placement sits on: its `guide`, or else its own key. */
+export function placementGuide(placementKey) {
+  const placement = PLACEMENTS[placementKey];
+  return (typeof placement === "object" && placement.guide) || placementKey;
+}
+
+/** How many callouts a guide carries. */
+export function bountyCountFor(guideKey) {
+  return Object.keys(PLACEMENTS).filter(key => placementGuide(key) === guideKey).length;
 }
 
 function escapeHtml(value) {
@@ -105,17 +130,18 @@ export function bountyUrl(bountyKey, guideKey) {
   return url.toString();
 }
 
-/** The inner HTML of a guide's bounty callout. Throws for an unplaced guide. */
-export function renderBountyCallout(guideKey) {
-  const placement = PLACEMENTS[guideKey];
-  const bountyKey = placementBounty(guideKey);
+/** The inner HTML of one placement's callout. Throws for an unknown marker. */
+export function renderBountyCallout(placementKey) {
+  const placement = PLACEMENTS[placementKey];
+  const bountyKey = placementBounty(placementKey);
+  const guideKey = placementGuide(placementKey);
   if (!bountyKey) {
     throw new Error(
-      `renderBountyCallout: guide "${guideKey}" has a data-bounty-callout marker but no entry in PLACEMENTS`
+      `renderBountyCallout: a page carries data-bounty-callout="${placementKey}" but PLACEMENTS has no entry for it`
     );
   }
   if (!BOUNTIES[bountyKey]) {
-    throw new Error(`renderBountyCallout: guide "${guideKey}" names unknown bounty "${bountyKey}"`);
+    throw new Error(`renderBountyCallout: placement "${placementKey}" names unknown bounty "${bountyKey}"`);
   }
   // Only the reader-facing copy may be overridden, never the link or the eligibility line.
   const { eyebrow, heading, body, cta } = typeof placement === "object" ? placement : {};
@@ -128,7 +154,7 @@ export function renderBountyCallout(guideKey) {
       <h2>${escapeHtml(b.heading)}</h2>
       <p>${escapeHtml(b.body)}</p>
       <a class="button button-primary" href="${escapeHtml(bountyUrl(bountyKey, guideKey))}" target="_blank" rel="sponsored nofollow noopener" data-amazon-bounty="${escapeHtml(bountyKey)}">${escapeHtml(b.cta)} <span aria-hidden="true">↗</span></a>
-      <p class="bounty-fine">${escapeHtml(b.fine)} Paid link: I may earn a fee if you sign up.</p>
+      <p class="bounty-fine">${escapeHtml(b.fine)} Paid link: I may earn a fee if you sign up or buy through it.</p>
     </aside>
   `.trim();
 }

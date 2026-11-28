@@ -41,16 +41,51 @@ export const BOUNTIES = {
       "Most of these gifts are only good if they arrive before the day. If you are not a Prime member, a free trial gets you Prime's faster free shipping on eligible items while you finish the list.",
     fine: "Free trial for eligible customers who are not current Prime members. Cancel before it ends and you are not charged.",
     cta: "Start a Prime free trial"
+  },
+  "prime-young-adult-trial": {
+    url: "https://www.amazon.com/joinyoungadult",
+    label: "Prime for Young Adults free trial",
+    eyebrow: "If you are 18 to 24",
+    heading: "Prime for Young Adults",
+    body:
+      "Amazon runs a version of Prime for people aged 18 to 24, priced below regular Prime and starting with a free trial.",
+    fine: "For eligible customers aged 18 to 24 who are not current Prime members. Cancel before the trial ends and you are not charged.",
+    cta: "Start a Prime for Young Adults trial"
   }
 };
 
-/** Which bounty each guide promotes. A guide not listed here shows none. */
+/*
+  Which bounty each guide promotes. A guide not listed here shows none.
+  A value is a bounty key, or { bounty, ...copy } to reword the callout for
+  that guide's reader (eyebrow, heading, body, cta) while keeping the
+  program's link, label and eligibility line.
+*/
 export const PLACEMENTS = {
   "hotel-room-essentials": "audible-trial",
   "travel-essentials": "audible-trial",
   "adventure-travel-essentials": "audible-trial",
-  "holiday-gifts": "prime-trial"
+  "holiday-gifts": "prime-trial",
+  "first-apartment-tools": {
+    bounty: "prime-young-adult-trial",
+    eyebrow: "If you are 18 to 24",
+    heading: "Free shipping on the next thing that breaks",
+    body:
+      "A first place runs on small, urgent orders: the plunger, the shower curtain rings, the extension cord you did not know you needed. Prime for Young Adults gets those delivered with Prime shipping at a lower price than regular Prime, and it starts with a free trial."
+  },
+  "student-pilot-gifts": {
+    bounty: "prime-young-adult-trial",
+    eyebrow: "If you are the student, and 18 to 24",
+    heading: "Prime for Young Adults",
+    body:
+      "Training eats money, and the small things (a spare headset cable, a new kneeboard, another pack of fuel-sample cups) always seem to run out the week of a lesson. Prime for Young Adults gets you Prime shipping at a lower price than regular Prime, and it starts with a free trial."
+  }
 };
+
+/** The bounty key a guide promotes, or undefined. */
+export function placementBounty(guideKey) {
+  const placement = PLACEMENTS[guideKey];
+  return typeof placement === "string" ? placement : placement?.bounty;
+}
 
 function escapeHtml(value) {
   return String(value)
@@ -72,13 +107,21 @@ export function bountyUrl(bountyKey, guideKey) {
 
 /** The inner HTML of a guide's bounty callout. Throws for an unplaced guide. */
 export function renderBountyCallout(guideKey) {
-  const bountyKey = PLACEMENTS[guideKey];
+  const placement = PLACEMENTS[guideKey];
+  const bountyKey = placementBounty(guideKey);
   if (!bountyKey) {
     throw new Error(
       `renderBountyCallout: guide "${guideKey}" has a data-bounty-callout marker but no entry in PLACEMENTS`
     );
   }
-  const b = BOUNTIES[bountyKey];
+  if (!BOUNTIES[bountyKey]) {
+    throw new Error(`renderBountyCallout: guide "${guideKey}" names unknown bounty "${bountyKey}"`);
+  }
+  // Only the reader-facing copy may be overridden, never the link or the eligibility line.
+  const { eyebrow, heading, body, cta } = typeof placement === "object" ? placement : {};
+  const b = { ...BOUNTIES[bountyKey], ...Object.fromEntries(
+    Object.entries({ eyebrow, heading, body, cta }).filter(([, v]) => v !== undefined)
+  ) };
   return `
     <aside class="bounty-callout" aria-label="${escapeHtml(b.label)}">
       <p class="eyebrow">${escapeHtml(b.eyebrow)}</p>

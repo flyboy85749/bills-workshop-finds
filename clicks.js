@@ -30,7 +30,8 @@ export function guideFromPath(pathname) {
  * link and nothing should be sent.
  *
  * `dataset` is the link's data-* attributes. Product buttons carry
- * data-amazon-item and data-amazon-position (set in renderProductGrid); the
+ * data-amazon-item and data-amazon-position (set in renderProductGrid); bounty
+ * callouts carry data-amazon-bounty (set in renderBountyCallout); the
  * hand-written "Shop my list" shortlinks carry neither and are recorded as
  * a list click.
  */
@@ -44,6 +45,11 @@ export function clickProperties(href, pathname, dataset = {}) {
   if (!AMAZON_HOSTS.has(url.hostname)) return null;
 
   const guide = guideFromPath(pathname);
+
+  // Bounty callouts (bounties.js) link to a program's sign-up page.
+  if (dataset.amazonBounty !== undefined) {
+    return { guide, kind: "bounty", item: dataset.amazonBounty, position: null };
+  }
 
   if (dataset.amazonItem !== undefined) {
     const position = Number(dataset.amazonPosition);

@@ -8,6 +8,7 @@ import {
   renderCategoryIcon
 } from "./guides/art-render.js";
 import { SITE } from "./site.js";
+import { PLACEMENTS, renderBountyCallout } from "./bounties.js";
 import { buildSitemapXml } from "./sitemap.js";
 
 // The leading lookbehind guards against a prefixed attribute such as
@@ -21,11 +22,13 @@ const SCENE_DECORATIVE_PATTERN = markerPattern("data-guide-scene-decorative");
 const BADGE_PATTERN = markerPattern("data-guide-badge");
 const HOME_PATTERN = markerPattern("data-home-art");
 const ICON_PATTERN = markerPattern("data-category-icon");
+const BOUNTY_PATTERN = markerPattern("data-bounty-callout");
 
 function prerenderProducts() {
   const injected = new Map();
   const scenes = new Map();
   const badges = new Map();
+  const bounties = new Map();
   let homeArtCount = 0;
   let categoryIconCount = 0;
 
@@ -37,6 +40,7 @@ function prerenderProducts() {
       injected.clear();
       scenes.clear();
       badges.clear();
+      bounties.clear();
       homeArtCount = 0;
       categoryIconCount = 0;
     },
@@ -70,6 +74,10 @@ function prerenderProducts() {
           .replace(ICON_PATTERN, (_m, open, key, _ws, close) => {
             categoryIconCount++;
             return open + renderCategoryIcon(key) + close;
+          })
+          .replace(BOUNTY_PATTERN, (_m, open, key, _ws, close) => {
+            bump(bounties, key);
+            return open + renderBountyCallout(key) + close;
           });
       }
     },
@@ -103,6 +111,16 @@ function prerenderProducts() {
         if (badgeCount > 1) {
           problems.push(
             `art "${key}" was injected as a badge ${badgeCount} times, expected at most 1`
+          );
+        }
+      }
+
+      // A placement with no marker earns nothing and fails silently otherwise.
+      for (const key of Object.keys(PLACEMENTS)) {
+        const count = bounties.get(key) ?? 0;
+        if (count !== 1) {
+          problems.push(
+            `bounty callout for "${key}" was injected ${count} times, expected exactly 1 — check its page for data-bounty-callout="${key}"`
           );
         }
       }

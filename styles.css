@@ -504,6 +504,17 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
   pointer-events: none;
 }
 
+.bounty-callout {
+  margin: 2.5rem 0;
+  padding: 1.6rem 1.8rem;
+  border: 2px solid var(--accent);
+  border-radius: 20px;
+  background: white;
+}
+.bounty-callout h2 { margin-top: .2rem; font-size: 1.5rem; }
+.bounty-callout p { color: #43586a; }
+.bounty-fine { margin: .9rem 0 0; font-size: .82rem; }
+
 .prose { max-width: 780px; }
 .prose h2 { margin-top: 2.8rem; font-size: 2rem; }
 .prose h3 { margin-top: 2rem; }

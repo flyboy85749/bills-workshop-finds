@@ -3,6 +3,7 @@ import { collections } from "../products.js";
 import { guideArt } from "../guides/art.js";
 import { SITE, amazonTagFor } from "../site.js";
 import { pageUrl } from "../sitemap.js";
+import { PLACEMENTS } from "../bounties.js";
 
 const GUIDES = [
   {
@@ -204,8 +205,12 @@ for (const guide of GUIDES) {
   // checks whichever setting is live. `tag=X&` and `tag=X"` both end a
   // parameter, so a tag that is a prefix of another cannot count twice.
   const expectedTag = amazonTagFor(guide.slug);
+  // A guide in PLACEMENTS also carries one bounty link, tagged the same way.
+  const bountyLinks = PLACEMENTS[guide.slug] ? 1 : 0;
+  const foundBounties = count("data-amazon-bounty=");
+  if (foundBounties !== bountyLinks) fail(`expected ${bountyLinks} bounty callout link(s), found ${foundBounties}`);
   const tagged = count(`tag=${expectedTag}"`) + count(`tag=${expectedTag}&amp;`);
-  if (tagged !== guide.cards) fail(`expected ${guide.cards} URLs tagged ${expectedTag}, found ${tagged}`);
+  if (tagged !== guide.cards + bountyLinks) fail(`expected ${guide.cards + bountyLinks} URLs tagged ${expectedTag}, found ${tagged}`);
   const anyTag = count("tag=");
   if (anyTag !== tagged) fail(`found ${anyTag - tagged} Amazon link(s) with a tag other than ${expectedTag}`);
 
@@ -217,7 +222,7 @@ for (const guide of GUIDES) {
   }
 
   const sponsored = count('rel="sponsored nofollow noopener"');
-  if (sponsored !== guide.cards) fail(`expected ${guide.cards} sponsored/nofollow links, found ${sponsored}`);
+  if (sponsored !== guide.cards + bountyLinks) fail(`expected ${guide.cards + bountyLinks} sponsored/nofollow links, found ${sponsored}`);
 
   for (const n of guide.anchors) {
     if (!html.includes(`id="item-${n}"`)) {

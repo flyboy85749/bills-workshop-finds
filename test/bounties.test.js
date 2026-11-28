@@ -1,21 +1,23 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BOUNTIES, PLACEMENTS, bountyUrl, placementBounty, renderBountyCallout } from "../bounties.js";
+import { BOUNTIES, PLACEMENTS, bountyUrl, bountyCountFor, placementBounty, placementGuide, renderBountyCallout } from "../bounties.js";
 import { collections } from "../products.js";
 import { amazonTagFor } from "../site.js";
 import { clickProperties } from "../clicks.js";
 
 test("every placement names a real guide and a real bounty", () => {
-  for (const guide of Object.keys(PLACEMENTS)) {
-    const bounty = placementBounty(guide);
+  for (const key of Object.keys(PLACEMENTS)) {
+    const bounty = placementBounty(key);
+    const guide = placementGuide(key);
     assert.ok(collections[guide], `unknown guide "${guide}"`);
     assert.ok(BOUNTIES[bounty], `unknown bounty "${bounty}"`);
   }
 });
 
 test("bounty links go to Amazon's listed landing page with the guide's tag", () => {
-  for (const guide of Object.keys(PLACEMENTS)) {
-    const bounty = placementBounty(guide);
+  for (const key of Object.keys(PLACEMENTS)) {
+    const bounty = placementBounty(key);
+    const guide = placementGuide(key);
     const url = new URL(bountyUrl(bounty, guide));
     const listed = new URL(BOUNTIES[bounty].url);
     assert.equal(url.origin + url.pathname, listed.origin + listed.pathname);
@@ -31,8 +33,15 @@ test("a rendered callout is a sponsored, tracked, disclosed link", () => {
   assert.ok(html.includes(`tag=${amazonTagFor("holiday-gifts")}"`));
 });
 
+test("a guide's second callout is credited to that guide", () => {
+  assert.equal(bountyCountFor("holiday-gifts"), 2);
+  const html = renderBountyCallout("holiday-gifts-audible-gift");
+  assert.match(html, /data-amazon-bounty="audible-gift"/);
+  assert.ok(html.includes(`tag=${amazonTagFor("holiday-gifts")}"`));
+});
+
 test("a guide with a marker but no placement fails the build loudly", () => {
-  assert.throws(() => renderBountyCallout("dog-lover-gifts"), /no entry in PLACEMENTS/);
+  assert.throws(() => renderBountyCallout("dog-lover-gifts"), /PLACEMENTS has no entry/);
 });
 
 test("a placement can reword the callout but keeps the program's link and eligibility line", () => {

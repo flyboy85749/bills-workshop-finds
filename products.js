@@ -82,6 +82,12 @@ export function productUrl(item, tag) {
 // "product-groups" container class rather than "product-grid".
 export const GROUPED_GUIDES = new Set(["holiday-gifts"]);
 
+// A bounty callout that sits after a grouped guide's first group rather than
+// before the list, keyed by guide. The value is the callout's placement key
+// in bounties.js. The grid emits the empty marker and the build fills it in,
+// because vite.config.js fills product grids before bounty callouts.
+export const CALLOUT_AFTER_FIRST_GROUP = { "holiday-gifts": "holiday-gifts" };
+
 // "for the dog lover" -> "for-the-dog-lover". The jump nav links to this id.
 export function groupId(category) {
   return String(category).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -134,13 +140,15 @@ export function renderProductGrid(key) {
   if (!GROUPED_GUIDES.has(key)) {
     return items.map((item, index) => renderCard(item, index, tag)).join("");
   }
-  return groupItems(key, items).map(({ category, entries }) => {
+  const callout = CALLOUT_AFTER_FIRST_GROUP[key];
+  return groupItems(key, items).map(({ category, entries }, groupIndex) => {
     const id = groupId(category);
+    const after = groupIndex === 0 && callout ? `<div data-bounty-callout="${escapeHtml(callout)}"></div>` : "";
     return `
     <section class="product-group" aria-labelledby="${id}">
       <h2 id="${id}">${escapeHtml(capitalize(category))}</h2>
       <div class="product-trio">${entries.map(({ item, index }) => renderCard(item, index, tag)).join("")}</div>
-    </section>
+    </section>${after}
   `.trim();
   }).join("");
 }

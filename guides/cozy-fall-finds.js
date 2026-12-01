@@ -10,7 +10,7 @@ export const cozyFallFinds = [
   },
   {
     category: "warmth you wrap up in",
-    name: "Sherpa-lined house slippers",
+    name: "Fleece-lined house slippers",
     query: "sherpa lined house slippers rubber sole indoor outdoor",
     asin: "B083GCRMBP",
     maxPrice: 40,

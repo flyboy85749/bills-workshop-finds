@@ -19,6 +19,7 @@ export const holidayGifts = [
   {
     category: "for the dog lover",
     name: "Personalized dog stocking",
+    madeToOrder: true,
     query: "personalized dog Christmas stocking",
     reason:
       "Every other stocking on the mantel has a name on it. This is the one that says the dog counts as family, in embroidery, permanently.",
@@ -36,6 +37,7 @@ export const holidayGifts = [
   {
     category: "for the flight attendant",
     name: "Home-base coordinates keychain",
+    madeToOrder: true,
     query: "engraved coordinates keychain",
     reason:
       "Crew measure their lives in three-letter codes. This puts the coordinates of the place they actually consider home on the thing that opens a hotel room door every night.",
@@ -61,6 +63,7 @@ export const holidayGifts = [
   {
     category: "for the student pilot",
     name: "Etched airport-diagram glassware",
+    madeToOrder: true,
     query: "airport diagram etched whiskey glass",
     reason:
       "The runway layout of the field somebody learned to fly at, on a glass. Every pilot recognizes their own airport from the diagram alone, which is the whole trick.",
@@ -103,7 +106,7 @@ export const holidayGifts = [
     tip: "Unscented or very lightly scented: classrooms hold children with sensitivities, and a strong fragrance means the tube stays in a drawer. A cream that absorbs fast beats a luxurious one, because nobody can grade papers with greasy hands."
   },
   {
-    category: "for the first place",
+    category: "for the first apartment",
     name: "Kitchen fire extinguisher",
     query: "kitchen fire extinguisher ABC rated",
     asin: "B00002ND64",
@@ -112,7 +115,7 @@ export const holidayGifts = [
     tip: "It needs an ABC rating, which covers the wood, paper and electrical fires a home produces. It is not the answer to a pan of burning oil — that is a lid and the burner off, and a Class K unit if they fry often. Mount it near the kitchen exit rather than under the sink, so you reach it standing between the fire and the door instead of past it."
   },
   {
-    category: "for the first place",
+    category: "for the first apartment",
     name: "Pre-seasoned cast-iron skillet",
     query: "pre-seasoned cast iron skillet 10 inch",
     asin: "B00006JSUA",
@@ -121,7 +124,7 @@ export const holidayGifts = [
     tip: "Ten inches does everything for one or two people; a 12-inch is heavy enough that it stays in the cupboard. It arrives pre-seasoned and stays that way through ordinary cooking — the elaborate re-seasoning ritual online is what puts people off owning one, and it is not required."
   },
   {
-    category: "for the first place",
+    category: "for the first apartment",
     name: "Smart plug set",
     query: "smart plug set 2.4GHz",
     asin: "B091FXLMS8",

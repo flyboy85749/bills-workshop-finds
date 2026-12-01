@@ -3,6 +3,7 @@ export const holidayGifts = [
     category: "for the dog lover",
     name: "Paw-print ornament kit",
     query: "dog paw print ornament kit clay",
+    asin: "B000CQ1CF4",
     reason:
       "The first Christmas with a dog, and every Christmas after it, gets one object that is unmistakably theirs. The print takes a minute to make and the ornament outlasts the dog by decades.",
     tip: "Most kits ship air-dry clay, which is easier to use and shrinks as it dries — press the print deeper than looks necessary and dry it flat, or a shallow print closes up. An oven-bake polymer kit holds finer detail and barely shrinks if they are willing to use the oven. Either way the print wants doing early in the day, well before it goes near a tree."
@@ -27,6 +28,7 @@ export const holidayGifts = [
     category: "for the flight attendant",
     name: "Scratch-off world map",
     query: "scratch off world map poster",
+    asin: "B06XPPQQB9",
     reason:
       "Someone who has worked in sixty countries has no record of it beyond an expired passport and a roster nobody keeps. This turns the job into something that looks like a life.",
     tip: "Buy the version with country or US-state detail rather than continents only — crew fill a coarse map inside a year and then it is finished. Order a frame at the same time, because these ship rolled and a poster taped to a wall reads as a cheap gift."
@@ -43,6 +45,7 @@ export const holidayGifts = [
     category: "for the flight attendant",
     name: "Portable white noise machine",
     query: "portable white noise machine travel",
+    asin: "B07ML45FCQ",
     reason:
       "Hotel sleep gets broken by housekeeping carts, corridor doors and whoever is in the room above. A machine running all night covers all three, which matters when the van leaves at four.",
     tip: "Get one built on a real fan or a long mechanical loop rather than a short digital sample — the loop point is audible in a quiet room and it is what wakes people. USB-powered models travel best; anything with a wall plug loses to foreign outlets."
@@ -67,6 +70,7 @@ export const holidayGifts = [
     category: "for the student pilot",
     name: "Stick and Rudder",
     query: "Stick and Rudder Langewiesche book",
+    asin: "0070362408",
     reason:
       "The 1944 book on flying by feel that instructors still hand to students who can pass the written exam and cannot land. It explains what the airplane is doing in language no regulation has ever managed.",
     tip: "Any edition works — the aerodynamics have not changed since 1944, which is rather the point. This is not a study guide and will not help anyone pass a checkride; it is the book pilots reread for thirty years."
@@ -75,6 +79,7 @@ export const holidayGifts = [
     category: "for the teacher",
     name: "Desk mug warmer",
     query: "coffee mug warmer desk auto shut off",
+    asin: "B0CCP46DK9",
     reason:
       "A teacher's coffee goes cold at 7:40am and gets microwaved four times before lunch. This is the small daily indignity that a twenty-dollar plate quietly ends.",
     tip: "Get one with auto shut-off, because a classroom is a room people leave in a hurry. Make sure it heats by contact plate rather than induction: an induction warmer will not heat the plain ceramic mug they already own, and the point is the mug they already love."
@@ -83,6 +88,7 @@ export const holidayGifts = [
     category: "for the teacher",
     name: "Felt-tip grading pen set",
     query: "felt tip pens fine point set",
+    asin: "B01HAREUK6",
     reason:
       "Teachers are startlingly specific about pens, and the ones they like get stolen by students, colleagues and their own children. A large set of good ones gets used up, which is the highest compliment a consumable can earn.",
     tip: "Buy the big multi-color set rather than a small premium one — grading, planning and display each want a different color, and quantity is what makes it feel generous. Skip gel pens for grading: they smear under a hand."
@@ -91,6 +97,7 @@ export const holidayGifts = [
     category: "for the teacher",
     name: "Hand cream set",
     query: "hand cream gift set unscented",
+    asin: "B0148PKYXU",
     reason:
       "Whiteboard markers, constant sanitizer and a room of thirty children wreck a teacher's hands by December. This is the gift that reads as \"you noticed\", which no mug has ever managed.",
     tip: "Unscented or very lightly scented: classrooms hold children with sensitivities, and a strong fragrance means the tube stays in a drawer. A cream that absorbs fast beats a luxurious one, because nobody can grade papers with greasy hands."
@@ -99,6 +106,7 @@ export const holidayGifts = [
     category: "for the first place",
     name: "Kitchen fire extinguisher",
     query: "kitchen fire extinguisher ABC rated",
+    asin: "B00002ND64",
     reason:
       "The least romantic object on this list and the one most first apartments do not have. It costs about what a scented candle costs and does rather more.",
     tip: "It needs an ABC rating, which covers the wood, paper and electrical fires a home produces. It is not the answer to a pan of burning oil — that is a lid and the burner off, and a Class K unit if they fry often. Mount it near the kitchen exit rather than under the sink, so you reach it standing between the fire and the door instead of past it."
@@ -107,6 +115,7 @@ export const holidayGifts = [
     category: "for the first place",
     name: "Pre-seasoned cast-iron skillet",
     query: "pre-seasoned cast iron skillet 10 inch",
+    asin: "B00006JSUA",
     reason:
       "The first pan someone owns that will outlive them. It costs less than the nonstick pan it replaces and does not need replacing in two years when the coating gives up.",
     tip: "Ten inches does everything for one or two people; a 12-inch is heavy enough that it stays in the cupboard. It arrives pre-seasoned and stays that way through ordinary cooking — the elaborate re-seasoning ritual online is what puts people off owning one, and it is not required."
@@ -115,6 +124,7 @@ export const holidayGifts = [
     category: "for the first place",
     name: "Smart plug set",
     query: "smart plug set 2.4GHz",
+    asin: "B091FXLMS8",
     reason:
       "Tree lights on a schedule, a lamp that comes on before you walk into a dark apartment, and certainty about whether something is off. Two of those are seasonal and the third matters all year.",
     tip: "Setup pairs over 2.4GHz Wi-Fi, which is where these trip people up on a modern dual-band router — it is a five-minute settings change rather than a fault, and it is the single most common reason one of these ends up back in its box in January. Never put a space heater on one. Even a plug rated 15A sits above the 80% continuous-load limit under a 1500W heater, the housing heats up over hours, and every manufacturer prohibits it."

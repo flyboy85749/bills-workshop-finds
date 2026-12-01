@@ -3,6 +3,7 @@ export const travelEssentials = [
     category: "organization",
     name: "Compression packing cubes",
     query: "compression packing cubes travel set",
+    asin: "B081JSFHZK",
     reason: "They separate uniforms, layover clothes and undergarments while compressing bulky pieces into less space.",
     tip: "Choose mesh panels, sturdy double zippers and at least three useful sizes."
   },
@@ -17,6 +18,7 @@ export const travelEssentials = [
     category: "food",
     name: "Insulated crew lunch bag",
     query: "insulated flight crew lunch bag travel",
+    asin: "B0FLQNJQW8",
     reason: "Multiple compartments make it easier to carry meals, snacks and cold packs through a long duty day.",
     tip: "Look for wipe-clean lining, leak-resistant zippers and a luggage-handle sleeve."
   },
@@ -24,6 +26,7 @@ export const travelEssentials = [
     category: "electronics",
     name: "Compact portable charger",
     query: "compact portable charger power bank travel",
+    asin: "B0DGKWTQQC",
     reason: "It keeps a phone, earbuds and other small electronics working when outlets are occupied or inconvenient.",
     tip: "Check current airline rules for battery capacity and carry-on placement before flying."
   },
@@ -31,6 +34,7 @@ export const travelEssentials = [
     category: "electronics",
     name: "Cord and electronics organizer",
     query: "travel cable organizer bag electronics",
+    asin: "B0BWNF4JRZ",
     reason: "A dedicated pouch prevents charging cables, adapters and small accessories from disappearing into the bottom of a bag.",
     tip: "Elastic loops and a contrasting interior make small pieces easier to spot."
   },
@@ -38,6 +42,7 @@ export const travelEssentials = [
     category: "clothing",
     name: "Compact travel steamer",
     query: "compact travel garment steamer dual voltage",
+    asin: "B0GYG9ZFND",
     reason: "A small steamer can refresh a uniform or layover outfit after it has spent hours folded inside luggage.",
     tip: "Confirm voltage compatibility for international trips; not every steamer is dual voltage."
   },
@@ -45,6 +50,7 @@ export const travelEssentials = [
     category: "organization",
     name: "Leak-resistant travel bottle set",
     query: "leak proof travel bottles toiletry set tsa",
+    asin: "B079317P47",
     reason: "Refillable containers reduce bulk while keeping everyday toiletries organized for shorter trips.",
     tip: "Use labels and still place liquids in a sealed pouch in case pressure changes cause leaks."
   },
@@ -52,6 +58,7 @@ export const travelEssentials = [
     category: "comfort",
     name: "Graduated compression socks",
     query: "graduated compression socks travel women men",
+    asin: "B0CSQZP4CR",
     reason: "Many travelers like the supportive feel during long periods of standing or sitting.",
     tip: "Sizing and compression level matter; follow the manufacturer’s chart and seek medical advice if needed."
   },
@@ -59,6 +66,7 @@ export const travelEssentials = [
     category: "comfort",
     name: "Contoured sleep mask",
     query: "contoured blackout sleep mask travel",
+    asin: "B07KC5DWCC",
     reason: "A light-blocking mask makes it easier to rest in bright hotel rooms or during permitted passenger travel.",
     tip: "A contoured design avoids pressing directly against the eyelids."
   },
@@ -66,6 +74,7 @@ export const travelEssentials = [
     category: "food",
     name: "Leak-resistant insulated bottle",
     query: "leak proof insulated water bottle travel slim",
+    asin: "B0BZYCJK89",
     reason: "A slim reusable bottle helps keep water close without taking over the side pocket of a crew bag.",
     tip: "Prioritize a locking lid and a shape that fits standard cup holders."
   },
@@ -73,6 +82,7 @@ export const travelEssentials = [
     category: "organization",
     name: "Luggage cup holder",
     query: "luggage travel cup holder sleeve",
+    asin: "B01N44C2AN",
     reason: "It secures a drink or small item to a suitcase handle, freeing both hands while moving through the terminal.",
     tip: "Check that its opening fits your usual tumbler and your luggage-handle width."
   },
@@ -87,6 +97,7 @@ export const travelEssentials = [
     category: "documents",
     name: "RFID passport and document wallet",
     query: "RFID passport holder travel document wallet",
+    asin: "B0H9RL6L7H",
     reason: "One slim organizer keeps a passport, IDs, cards and travel documents together and easier to retrieve.",
     tip: "Avoid oversized wallets that become inconvenient at security checkpoints."
   },
@@ -94,6 +105,7 @@ export const travelEssentials = [
     category: "clothing",
     name: "Portable stain-remover pen",
     query: "portable stain remover pen travel clothing",
+    asin: "B07K8YLNVK",
     reason: "It offers a quick response to coffee, makeup or meal spills before a stain has time to set into a uniform.",
     tip: "Test on an inconspicuous area and follow the garment care label."
   },

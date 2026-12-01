@@ -3,6 +3,7 @@ export const newPrivatePilotGifts = [
     category: "the first passengers",
     name: "Sealable airsickness bags",
     query: "airsickness bags sealable aviation",
+    asin: "B083J2S3Q6",
     reason:
       "A new private pilot's first act is taking family flying, and the people they take have never been in a small aircraft. Steep turns and summer thermals do the rest.",
     tip: "Buy the sealing kind, not the open paper cups airlines use. A small cabin has no ventilation to speak of and no lavatory, and the difference between a sealed bag and an open one decides whether the flight continues."
@@ -19,6 +20,7 @@ export const newPrivatePilotGifts = [
     category: "the first passengers",
     name: "Child-size aviation headset",
     query: "kids aviation headset child",
+    asin: "B00768A3TW",
     reason:
       "A general aviation cabin is loud enough to damage hearing over a long flight, and an adult headset will not clamp on a child's head — it slides, and the microphone ends up nowhere useful.",
     tip: "Look for a headband that actually adjusts small rather than a scaled-down graphic on an adult shell. Passive is fine here: children are hard on equipment, and the money belongs in the pilot's own headset."
@@ -35,6 +37,7 @@ export const newPrivatePilotGifts = [
     category: "going places",
     name: "Soft-sided weekender for the baggage compartment",
     query: "soft sided weekender duffel bag",
+    asin: "B096HR92TC",
     reason:
       "Light aircraft baggage compartments are odd shapes with a low weight limit, reached through a small door. Hard-shell luggage simply does not go in.",
     tip: "Soft-sided and squashable is the entire requirement. Also check the weight limit placarded in the aircraft they fly — many trainers allow well under a hundred pounds back there, and it is a limit people discover late."
@@ -59,6 +62,7 @@ export const newPrivatePilotGifts = [
     category: "safety gear",
     name: "Handheld aviation transceiver",
     query: "handheld aviation radio transceiver VHF",
+    asin: "B00JFJUCH8",
     reason:
       "An electrical failure takes the radios with it, and a new pilot flying into towered fields alone has no other way to talk to anyone. It is also the radio that works with the aircraft shut down on the ramp.",
     tip: "Get one that takes ordinary AA cells as a backup, or buy the AA tray separately. A rechargeable-only handheld is dead in exactly the scenario it exists for. A headset adapter cable is a separate purchase and is the part people forget."
@@ -67,6 +71,7 @@ export const newPrivatePilotGifts = [
     category: "safety gear",
     name: "Personal locator beacon",
     query: "personal locator beacon PLB",
+    asin: "B07V6CWS26",
     reason:
       "The aircraft's own emergency beacon is fixed to the airframe and does not always survive or activate. A pocket beacon leaves with the pilot and works where there is no phone signal, which is most of a cross-country.",
     tip: "Registration with the national authority is free and mandatory, and an unregistered beacon slows the response down badly. Check the battery replacement interval before buying — it is measured in years and it is not a user job on every model."
@@ -99,6 +104,7 @@ export const newPrivatePilotGifts = [
     category: "what comes next",
     name: "Desktop flight simulator yoke and pedals",
     query: "flight simulator yoke rudder pedals",
+    asin: "B09HRZZWR7",
     reason:
       "Between the certificate and the next rating, flying gets expensive and infrequent. Procedures, radio work and instrument scan all stay sharp on the ground for the price of a couple of rental hours.",
     tip: "Rudder pedals are the half people skip and the half that carries over. A yoke alone teaches the hands and leaves the feet exactly as rusty as they were."
@@ -107,6 +113,7 @@ export const newPrivatePilotGifts = [
     category: "what comes next",
     name: "Post-certificate flying safety book",
     query: "general aviation accident analysis book pilots",
+    asin: "1644253690",
     reason:
       "The riskiest stretch of a pilot's life starts the day the examiner shakes their hand, because the supervision stops and the confidence does not. The good books on this are case studies, not lectures.",
     tip: "Pick one built on accident analysis rather than technique. A new pilot has just been taught technique for a year, and what they have not seen is how competent people talk themselves into the weather anyway."

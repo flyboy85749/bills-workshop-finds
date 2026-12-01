@@ -3,6 +3,7 @@ export const dogLoverGifts = [
     category: "new puppy",
     name: "Snuffle mat",
     query: "snuffle mat dog enrichment slow feeder washable",
+    asin: "B08JSS6PJK",
     reason: "A puppy that inhales dinner in nine seconds spends the rest of the evening looking for a job, and usually finds one in the furniture. Scattering the same food through a fabric mat turns a nine-second meal into a fifteen-minute hunt.",
     tip: "Confirm the mat is machine washable and check what the backing tolerates. It holds food every single day, and one that cannot go in the machine stops being usable within a month."
   },
@@ -45,6 +46,7 @@ export const dogLoverGifts = [
     category: "the dog that goes everywhere",
     name: "Hands-free bungee leash",
     query: "hands free dog leash waist belt bungee running",
+    asin: "B00YQZGD42",
     reason: "Running or hiking with a leash in one hand means every stride is a negotiation. A waist belt with a shock-absorbing bungee section takes the jolt out of a dog that spots a squirrel mid-stride.",
     tip: "Check the belt's adjustment range against the person wearing it over a winter coat, and look for a quick-release buckle within reach. A strong dog attached to your waist is a situation you want to be able to end in one second."
   },
@@ -52,6 +54,7 @@ export const dogLoverGifts = [
     category: "the dog that goes everywhere",
     name: "Waterproof back-seat hammock",
     query: "dog car seat cover hammock waterproof back seat",
+    asin: "B07L7CCSRK",
     reason: "The hammock shape stops the dog sliding into the footwell at every junction, and it catches the mud, hair and water that otherwise settles permanently into the upholstery.",
     tip: "Confirm the anchor style suits the recipient's car and check whether the cover has seatbelt openings. A cover that blocks the buckle stops the dog being restrained, which trades one problem for a worse one."
   },
@@ -66,6 +69,7 @@ export const dogLoverGifts = [
     category: "apartment dog",
     name: "Handheld pet grooming vacuum",
     query: "pet grooming vacuum kit dog hair attachments",
+    asin: "B0CVVWBXMT",
     reason: "In a small flat there is nowhere for shed hair to go. Brushing straight into a vacuum catches the coat before it reaches the sofa instead of chasing it around afterwards.",
     tip: "Check bin capacity and noise rating together. A small bin turns one grooming session into four trips to the bin, and a loud unit is one the dog will refuse to stand for a second time."
   },
@@ -73,6 +77,7 @@ export const dogLoverGifts = [
     category: "apartment dog",
     name: "Airtight rolling food bin",
     query: "airtight dog food storage container wheels lid",
+    asin: "B07Q25113J",
     reason: "An open bag of kibble in a small kitchen goes stale, smells, and attracts things nobody wants to find behind the cupboard. A sealed bin on wheels also rolls out instead of being dragged.",
     tip: "Match the stated capacity in pounds to the bag size the recipient actually buys, and check the seal is a gasket rather than a snap-on lid. The wheels are what make a full bin usable; a 40-pound bin without them stays wherever it was first put."
   },
@@ -80,6 +85,7 @@ export const dogLoverGifts = [
     category: "apartment dog",
     name: "Odor-sealing waste pail",
     query: "dog waste odor sealing pail indoor",
+    asin: "B0H1MTQHB8",
     reason: "Anyone walking a dog from a flat carries the waste back through their own hallway. A sealing pail on the balcony or in the utility room ends the daily trip down to the outdoor bin.",
     tip: "Check what the refill liners cost and whether the pail accepts generic bags. Proprietary cartridge systems are cheap to buy and expensive to keep running."
   },
@@ -101,6 +107,7 @@ export const dogLoverGifts = [
     category: "for the person, not the dog",
     name: "Dog DNA test kit",
     query: "dog dna test kit breed identification health",
+    asin: "B01EINBA76",
     reason: "For someone with a rescue, the breed question is one they have been guessing at for years, and the health screening that comes back is genuinely useful for knowing what to watch for.",
     tip: "Check the headline price against the real total. Some kits need an ongoing membership for the results to stay accessible. Confirm the kit ships to, and processes samples from, the recipient's country before buying."
   }

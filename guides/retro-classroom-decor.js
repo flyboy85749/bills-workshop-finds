@@ -10,6 +10,7 @@ export const retroClassroomDecor = [
     category: "walls & charts",
     name: "Retro science and botanical charts",
     query: "vintage science chart poster set botanical",
+    asin: "B0B9ZKP9D6",
     reason: "Reproduction pull-down charts carry the warmth of an old schoolroom while still being about something, which is what separates them from generic wall filler.",
     tip: "Check whether the set ships rolled or folded. Folded prints arrive with creases across the middle that never fully flatten, and a creased chart looks cheap on a wall it is meant to anchor."
   },
@@ -24,6 +25,7 @@ export const retroClassroomDecor = [
     category: "signage & letters",
     name: "Felt letter board",
     query: "felt letter board with letters 10x10",
+    asin: "B07JMLDKHP",
     reason: "One board handles the daily message, the schedule change and the class joke without printing anything, and it looks like it belongs in a building put up in 1955.",
     tip: "Count the letters in the kit before buying. Most include a single set, which runs out of Es and Ss partway through the first long sentence, so look for a kit with duplicates or add a supplemental letter pack."
   },
@@ -38,6 +40,7 @@ export const retroClassroomDecor = [
     category: "signage & letters",
     name: "Library pockets and date-due cards",
     query: "library card pockets due date cards set",
+    asin: "B06Y22QNKH",
     reason: "Pockets glued inside the class library books turn checkout into a routine children run themselves, and the cards fill up over the year into a visible record of what got read.",
     tip: "Buy self-adhesive pockets rather than plain ones. Gluing two hundred pockets by hand is a weekend of work, and school glue sticks release from book board within a term."
   },
@@ -59,6 +62,7 @@ export const retroClassroomDecor = [
     category: "the reading corner",
     name: "Silent-sweep schoolhouse clock",
     query: "schoolhouse wall clock silent non ticking",
+    asin: "B092RLSYKM",
     reason: "The round black-rimmed schoolroom clock reads as period without any effort, and unlike the district-issued one it is legible from the back tables.",
     tip: "Confirm the movement is silent sweep rather than a stepping second hand. A tick is inaudible in a shop and unbearable in a quiet room during testing, and it is the most common complaint on every clock listing."
   },
@@ -66,6 +70,7 @@ export const retroClassroomDecor = [
     category: "boards & display",
     name: "Kraft bulletin board paper roll",
     query: "kraft bulletin board paper roll 48 inch",
+    asin: "B01BI0DWFU",
     reason: "Kraft or black backing makes everything pinned on top of it look intentional, and unlike colored paper it does not fade to a different shade by March under fluorescent light.",
     tip: "Check your building's wall-covering policy before buying by the roll. Many districts cap the percentage of wall area that may be covered with paper or fabric and prohibit hanging anything from the ceiling, and it is the fire marshal who enforces that rather than your principal."
   },
@@ -80,6 +85,7 @@ export const retroClassroomDecor = [
     category: "boards & display",
     name: "Clothespin and twine photo line",
     query: "mini wooden clothespins twine photo display",
+    asin: "B0CTLTNB8K",
     reason: "A strung line of photographs and student work costs almost nothing, changes weekly without new supplies, and fills the awkward wall space no poster fits.",
     tip: "Run it along a wall rather than across the room. This is one of the items the wall-coverage and ceiling rules cover, and anything strung overhead is the first thing a fire inspection flags."
   },
@@ -87,6 +93,7 @@ export const retroClassroomDecor = [
     category: "objects with mileage",
     name: "Clamp-mount hand-crank pencil sharpener",
     query: "hand crank pencil sharpener clamp mount metal",
+    asin: "B0FY6HNYV1",
     reason: "The cast-metal crank sharpener is the loudest piece of nostalgia available and it genuinely outlasts the several electric sharpeners a classroom would otherwise go through.",
     tip: "Buy the clamp-mount version, not the wall-mount one. Wall units must be drilled into a solid surface, and most buildings will not let a teacher put holes in a wall without custodial approval, which leaves an unmountable object sitting in its box."
   },
@@ -94,6 +101,7 @@ export const retroClassroomDecor = [
     category: "objects with mileage",
     name: "Vintage-style desk globe",
     query: "vintage style desk globe antique ocean",
+    asin: "B00PU0D1OC",
     reason: "A globe with sepia oceans sits on a shelf as an object rather than a teaching tool, and it gives a corner a center that a flat poster cannot.",
     tip: "Decorative antique-style globes often keep mid-century borders to match the look. If it will be referenced in a lesson rather than only looked at, check the listing for a current political map instead."
   },

@@ -541,7 +541,19 @@ body[style*="#b8536b"] { --accent-ink: #943f54; }  /* whimsical kitchen 6.30:1 *
   background: var(--paper);
   box-shadow: 0 8px 30px rgba(16, 42, 67, .06);
 }
-.product-number { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-bottom: 1rem; border-radius: 50%; color: white; font-family: var(--font-display); font-size: 1.1rem; }
+.product-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin-bottom: 1rem; }
+.product-number { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: white; font-family: var(--font-display); font-size: 1.1rem; }
+/* A status note in the card's number row, for items whose maker sets the
+   ship date (madeToOrder in a guide's data). */
+.product-flag {
+  padding: .3rem .65rem;
+  border-radius: 999px;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  font-size: .78rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
 .product-number { background: var(--accent); }
 /* Brand gold is too light for white text. The one guide that uses it as its
    accent gets navy numerals instead. */

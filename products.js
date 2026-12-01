@@ -98,7 +98,10 @@ function renderCard(item, index, tag) {
   const text = item.asin ? "View on Amazon" : "See options on Amazon";
   return `
     <article class="product-card" id="item-${index + 1}" data-category="${escapeHtml(item.category)}">
-      <span class="product-number" aria-hidden="true">${index + 1}</span>
+      <div class="product-meta">
+        <span class="product-number" aria-hidden="true">${index + 1}</span>${item.madeToOrder ? `
+        <span class="product-flag">Made to order: order first</span>` : ""}
+      </div>
       <h3>${escapeHtml(item.name)}</h3>
       <p>${escapeHtml(item.reason)}</p>
       <p class="product-tip"><strong>What to look for:</strong> ${escapeHtml(item.tip)}</p>

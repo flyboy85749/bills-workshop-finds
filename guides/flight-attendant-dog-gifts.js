@@ -3,6 +3,7 @@ export const dogGifts = [
     category: "connection",
     name: "Treat-tossing pet camera",
     query: "treat dispensing pet camera dog two way audio",
+    asin: "B09GDQZLD1",
     reason: "A camera that dispenses treats turns a layover hotel into a chance to check in, say something and hand out a reward from a thousand miles away.",
     tip: "Look for two-way audio, night vision and a treat hopper large enough to last a multi-day trip."
   },
@@ -24,6 +25,7 @@ export const dogGifts = [
     category: "care",
     name: "Programmable automatic feeder",
     query: "automatic dog feeder programmable portion control battery backup",
+    asin: "B0953SDCRG",
     reason: "Scheduled portions keep a dog on routine through a four-day trip whether or not the sitter arrives exactly on time.",
     tip: "Insist on battery backup. A power cut while the owner is away is the failure that actually matters."
   },
@@ -45,6 +47,7 @@ export const dogGifts = [
     category: "crew bag",
     name: "Reusable pet-hair remover",
     query: "reusable pet hair remover lint roller clothing",
+    asin: "B00BAGTNAQ",
     reason: "A dark uniform and a shedding dog is a problem that repeats before every single trip, and a reusable roller solves it without a stack of peel-off sheets in the crew bag.",
     tip: "Reusable rollers need no refills, but test one on your actual uniform fabric — some struggle on heavy wool."
   },
@@ -87,6 +90,7 @@ export const dogGifts = [
     category: "for the dog",
     name: "Heartbeat comfort toy",
     query: "heartbeat puppy toy separation anxiety dog",
+    asin: "B000WD6UA4",
     reason: "A plush toy with a heartbeat simulator aims squarely at the problem this job creates: a dog alone for days at a stretch.",
     tip: "Check that the heartbeat unit is removable so the toy can be washed, and supervise use with determined chewers."
   },
@@ -101,6 +105,7 @@ export const dogGifts = [
     category: "for the dog",
     name: "Collapsible travel bowl and bottle",
     query: "collapsible dog water bottle travel bowl",
+    asin: "B07SPSZF3T",
     reason: "Useful for layover walks when the dog does come along, and for the long drives to and from crew parking.",
     tip: "A bottle-and-bowl combination beats a bare folding bowl — carrying the water is the harder half."
   }

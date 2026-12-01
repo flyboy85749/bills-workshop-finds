@@ -479,7 +479,7 @@ body[style*="#b8536b"] { --accent-ink: #943f54; }  /* whimsical kitchen 6.30:1 *
   align-items: start;
 }
 
-.guide-intro { max-width: 70ch; font-size: 1.08rem; }
+.guide-intro { max-width: 58ch; font-size: 1.08rem; }
 .guide-intro strong { color: var(--navy); }
 
 .toc {
@@ -561,7 +561,7 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
   background: var(--sky);
 }
 .related-callout { background: var(--accent-soft); }
-.related-callout p { max-width: 62ch; color: #365463; }
+.related-callout p { max-width: 58ch; color: #365463; }
 .related-callout .button-row { display: flex; flex-wrap: wrap; gap: .8rem; }
 
 .related-callout::after {
@@ -585,7 +585,7 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
   background: white;
 }
 .bounty-callout h2 { margin-top: .2rem; font-size: 1.5rem; }
-.bounty-callout p { max-width: 70ch; color: #43586a; }
+.bounty-callout p { max-width: 62ch; color: #43586a; }
 .bounty-fine { margin: .9rem 0 0; font-size: .82rem; }
 
 .prose { max-width: 780px; }

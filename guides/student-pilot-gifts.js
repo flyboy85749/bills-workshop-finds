@@ -19,6 +19,7 @@ export const studentPilotGifts = [
     category: "first lessons",
     name: "Non-drowsy motion sickness kit",
     query: "ginger chews motion sickness relief",
+    asin: "B08BJCNX99",
     reason:
       "Air sickness is common early in training, especially during steep turns and stalls, and it makes students quit. It usually fades after a few hours of exposure, so the job is getting through those hours.",
     tip: "Avoid the sedating antihistamines most motion-sickness pills contain. They impair a pilot and cannot be taken before flying, so the standard drugstore box is the wrong gift here. Ginger chews and acupressure wrist bands carry no such restriction."
@@ -35,6 +36,7 @@ export const studentPilotGifts = [
     category: "pre-solo",
     name: "Non-polarized aviation sunglasses",
     query: "non-polarized aviation sunglasses",
+    asin: "B0857HJPYV",
     reason:
       "Hours of unfiltered glare above the haze layer is real eye strain, and a student is scanning outside almost continuously.",
     tip: "They must not be polarized. Polarized lenses black out LCD glass-panel displays at certain angles and hide stress cracks in a windshield, which is exactly the damage a preflight is meant to find. Most aviator-styled sunglasses sold today are polarized, so check the listing explicitly."
@@ -43,6 +45,7 @@ export const studentPilotGifts = [
     category: "pre-solo",
     name: "Filtered fuel tester jar",
     query: "GATS jar fuel tester aviation",
+    asin: "B003VS6YHQ",
     reason:
       "Fuel is sampled from several drains before every flight, checking for water and the correct grade. A student does this more carefully than anyone on the field.",
     tip: "The filtered jar type lets the sampled fuel be poured back into the tank instead of dumped on the ramp. Cleaner, cheaper and better practice than the plain plastic tube most students start with."
@@ -75,6 +78,7 @@ export const studentPilotGifts = [
     category: "checkride prep",
     name: "Private pilot oral exam guide",
     query: "private pilot oral exam guide",
+    asin: "1644255545",
     reason:
       "The checkride opens with a long conversation on the ground, and it is the part students fear most. This is the question bank they rehearse against.",
     tip: "Check the edition year before buying. Regulations and the airman certification standards change, and an old edition quietly teaches outdated answers, which is worse than not studying."
@@ -83,6 +87,7 @@ export const studentPilotGifts = [
     category: "checkride prep",
     name: "View-limiting foggles",
     query: "foggles view limiting device",
+    asin: "B0C7JW6DR3",
     reason:
       "The private certificate requires simulated instrument time, flown with the outside view blocked so only the panel is visible. Students borrow a scratched pair from the school until they own one.",
     tip: "If they wear prescription glasses, check the model fits over them, because several popular ones do not. The wraparound hood style is the safer buy when you are not sure what they wear."
@@ -91,6 +96,7 @@ export const studentPilotGifts = [
     category: "checkride prep",
     name: "Red-lens headlamp",
     query: "red light headlamp aviation",
+    asin: "B01GSL3LTG",
     reason:
       "Night training means preflighting a dark aircraft and reading charts in an unlit cockpit without destroying the night vision the rest of the flight depends on.",
     tip: "It needs a true red mode that comes on first. Many headlamps flash white before cycling to red, which undoes twenty minutes of dark adaptation every time it is switched on. Look for a dedicated red-first button."
@@ -107,6 +113,7 @@ export const studentPilotGifts = [
     category: "newly certificated",
     name: "Second passenger headset",
     query: "passenger aviation headset",
+    asin: "B0011Z9PM2",
     reason:
       "The first thing a newly certificated pilot does is take someone flying, and a passenger cannot hear a word without a headset. Flight schools charge to rent one, per flight.",
     tip: "A mid-range passive headset is the sane buy. Passenger headsets get handed around, dropped and left in the aircraft, so the money belongs in the pilot's own set instead."

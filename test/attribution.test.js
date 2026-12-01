@@ -87,8 +87,10 @@ test("a card with an asin says View on Amazon; a search card says See options", 
     const html = renderProductGrid("student-pilot-gifts");
     const tag = amazonTagFor("student-pilot-gifts");
     assert.ok(html.includes(`href="https://www.amazon.com/dp/B0ABC12345?tag=${tag}"`));
-    assert.equal(html.split(">View on Amazon <").length - 1, 1);
-    assert.equal(html.split(">See options on Amazon <").length - 1, items.length - 1);
+    // Count from the data, so the test holds as real ASINs are added to the guide.
+    const direct = items.filter(item => item.asin).length;
+    assert.equal(html.split(">View on Amazon <").length - 1, direct);
+    assert.equal(html.split(">See options on Amazon <").length - 1, items.length - direct);
     assert.match(html, /aria-label="View [^"]+ on Amazon"/);
   } finally {
     items[0] = original;

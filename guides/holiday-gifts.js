@@ -14,7 +14,7 @@ export const holidayGifts = [
     query: "dog treat advent calendar",
     reason:
       "Twenty-four days of a dog losing its mind at a cardboard door. It entertains the owner more than the dog, which is exactly what you want out of December.",
-    tip: "Most calendars are filled for medium dogs, and a treat sized for a labrador is a choking hazard for a chihuahua — if you do not know the dog, the small-breed version is the safe default. Order by mid-November so it is in their hands before the 1st — a calendar that arrives on the 6th has lost a quarter of its point."
+    tip: "Most calendars are filled for medium dogs, and a treat sized for a labrador is a choking hazard for a chihuahua — if you do not know the dog, the small-breed version is the safe default. It is only worth buying if it can arrive by the 1st — a calendar that turns up on the 6th has lost a quarter of its point, so check the delivery date before you order."
   },
   {
     category: "for the dog lover",
@@ -22,7 +22,7 @@ export const holidayGifts = [
     query: "personalized dog Christmas stocking",
     reason:
       "Every other stocking on the mantel has a name on it. This is the one that says the dog counts as family, in embroidery, permanently.",
-    tip: "Embroidered names run on a lead time that gets worse every week after Halloween, so order by late November. If you are not certain how they spell the dog's name, a breed silhouette without a name is the safer buy."
+    tip: "Embroidery adds production time on top of shipping, and the queue gets longer every week after Halloween, so check the seller's stated ship-by date before you order. If you are not certain how they spell the dog's name, a breed silhouette without a name is the safer buy."
   },
   {
     category: "for the flight attendant",

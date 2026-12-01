@@ -3,6 +3,7 @@ export const firstSoloFlightGifts = [
     category: "the day itself",
     name: "Plain white shirt for the shirttail cut",
     query: "plain white cotton t-shirt heavyweight",
+    asin: "B00JUM7DNG",
     reason:
       "The back of the shirt gets cut off after a first solo, painted with the date and tail number, and hung on the flight school wall. Most students discover this tradition while wearing something they did not want ruined.",
     tip: "Buy cotton, not a performance blend. Fabric paint and permanent marker bleed and crack on polyester, and the shirttail has to stay readable on a wall for years. A heavier weight also cuts cleanly instead of curling at the edge."
@@ -19,6 +20,7 @@ export const firstSoloFlightGifts = [
     category: "the day itself",
     name: "Bent-handle fabric shears",
     query: "bent handle fabric shears 8 inch",
+    asin: "B00114LTMC",
     reason:
       "Someone has to cut the shirt, and flight schools cut it with whatever is in the drawer. Blunt office scissors chew a wavy edge into jersey knit that then unravels.",
     tip: "The bent handle is the part that matters — it lets the lower blade stay flat against the table so the cut runs straight. Eight inches is the usable size; the small craft pairs stall halfway across a shirt back."
@@ -27,6 +29,7 @@ export const firstSoloFlightGifts = [
     category: "capturing it",
     name: "Compact cockpit action camera",
     query: "action camera 4k compact",
+    asin: "B01HGM33HG",
     reason:
       "A first solo happens once and lasts about fifteen minutes. Nobody is in the aircraft to photograph it, so if it is not recorded from a mount, it is not recorded at all.",
     tip: "Battery life is the trap. Small action cameras run 60 to 90 minutes recording, and the camera is usually switched on during the preflight — well before the runup. Check that spare batteries exist for the model, and buy at least one."
@@ -35,6 +38,7 @@ export const firstSoloFlightGifts = [
     category: "capturing it",
     name: "Non-marring suction camera mount",
     query: "suction cup camera mount action camera",
+    asin: "B0895W6WLZ",
     reason:
       "The camera has to attach to the aircraft without attaching to the aircraft. Anything permanent needs a mechanic's sign-off, and a renter cannot modify the airplane at all.",
     tip: "Confirm the flight school allows suction mounts on the windows before buying, because some prohibit them outright. Whatever the answer, a safety tether is not optional — a mount that lets go inside a cockpit becomes loose baggage near the controls."
@@ -43,6 +47,7 @@ export const firstSoloFlightGifts = [
     category: "capturing it",
     name: "High-endurance microSD card",
     query: "high endurance microSD card 128GB",
+    asin: "B07NY23WBG",
     reason:
       "Cockpit video is long, continuous, high-bitrate recording, which is exactly the workload that makes ordinary cards drop frames or stop writing partway through.",
     tip: "Look for the words high endurance and a V30 rating on the card itself, not just a fast read speed on the box. Read speed sells cards; sustained write speed is what keeps a recording alive."
@@ -107,6 +112,7 @@ export const firstSoloFlightGifts = [
     category: "after the solo",
     name: "Pilot watch with a slide-rule bezel",
     query: "pilot watch slide rule bezel",
+    asin: "B00074KYC8",
     reason:
       "Time is the one instrument a pilot always carries. Holding patterns, fuel remaining and time en route all get timed on the wrist, and the habit starts around solo.",
     tip: "The bezel needs to actually rotate and be readable — many watches sold as pilot watches print a fixed decorative ring instead. Also check the lume: a face that cannot be read in a dark cockpit is jewelry."

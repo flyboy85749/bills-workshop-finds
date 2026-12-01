@@ -253,8 +253,11 @@ for (const guide of GUIDES) {
     const { max, count: expected } = guide.pricedCards;
     // renderProductGrid HTML-escapes the URL, so & arrives as &amp;.
     const priced = count(`rh=p_36%3A-${max * 100}&amp;`);
-    if (priced !== expected) {
-      fail(`expected ${expected} links capped at $${max}, found ${priced}`);
+    // A card with an asin links to one product, which carries no price cap;
+    // whoever picked it checked it against the claim.
+    const direct = count('href="https://www.amazon.com/dp/');
+    if (priced + direct !== expected) {
+      fail(`expected ${expected} links capped at $${max} or pointing at a specific product, found ${priced} capped and ${direct} specific`);
     }
   }
 
@@ -268,7 +271,7 @@ for (const guide of GUIDES) {
     fail("the [data-product-grid] container shipped empty");
   }
 
-  const queries = [...html.matchAll(/amazon\.com\/s\?k=([^&"]+)/g)].map(m => m[1]).sort().join("|");
+  const queries = [...html.matchAll(/amazon\.com\/(?:s\?k=|dp\/)([^&?"]+)/g)].map(m => m[1]).sort().join("|");
   signatures.set(guide.file, queries);
 }
 

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { SITE, TRACKING_IDS, PER_GUIDE_TRACKING, amazonTagFor } from "../site.js";
-import { collections, amazonUrl, renderProductGrid } from "../products.js";
+import { collections, amazonUrl, amazonProductUrl, productUrl, renderProductGrid } from "../products.js";
 import { clickProperties, guideFromPath, trackAmazonClicks, CLICK_EVENT } from "../clicks.js";
 import { buildSitemapXml, pagePath, pageUrl } from "../sitemap.js";
 
@@ -49,6 +49,52 @@ test("rendered product links carry the live tag and click attributes", () => {
 test("amazonUrl leaves the tag off entirely when given none", () => {
   assert.ok(!amazonUrl("pilot logbook").includes("tag="));
   assert.ok(amazonUrl("pilot logbook", undefined, "x-20").endsWith("tag=x-20"));
+});
+
+// --- specific products ---------------------------------------------------------
+
+test("an item with an asin links to that product, tagged", () => {
+  const item = { query: "pilot logbook", asin: "B0ABC12345" };
+  assert.equal(productUrl(item, "x-20"), "https://www.amazon.com/dp/B0ABC12345?tag=x-20");
+  assert.equal(amazonProductUrl("B0ABC12345"), "https://www.amazon.com/dp/B0ABC12345");
+});
+
+test("an item without an asin still links to a search, price cap included", () => {
+  const item = { query: "pilot logbook", maxPrice: 40 };
+  assert.equal(productUrl(item, "x-20"), amazonUrl("pilot logbook", 40, "x-20"));
+});
+
+test("a malformed asin fails loudly instead of shipping a dead link", () => {
+  for (const bad of ["b0abc12345", "B0ABC1234", "B0ABC123456", "https://amzn.to/x"]) {
+    assert.throws(() => amazonProductUrl(bad), /not a valid ASIN/, bad);
+  }
+});
+
+test("every asin in the guides is well-formed, and every item keeps a fallback query", () => {
+  for (const [key, items] of Object.entries(collections)) {
+    for (const item of items) {
+      assert.ok(item.query, `${key}: "${item.name}" has no query to fall back on`);
+      if ("asin" in item) assert.match(item.asin, /^[A-Z0-9]{10}$/, `${key}: "${item.name}"`);
+    }
+  }
+});
+
+test("a card with an asin says View on Amazon; a search card says See options", () => {
+  const items = collections["student-pilot-gifts"];
+  const original = items[0];
+  items[0] = { ...original, asin: "B0ABC12345" };
+  try {
+    const html = renderProductGrid("student-pilot-gifts");
+    const tag = amazonTagFor("student-pilot-gifts");
+    assert.ok(html.includes(`href="https://www.amazon.com/dp/B0ABC12345?tag=${tag}"`));
+    // Count from the data, so the test holds as real ASINs are added to the guide.
+    const direct = items.filter(item => item.asin).length;
+    assert.equal(html.split(">View on Amazon <").length - 1, direct);
+    assert.equal(html.split(">See options on Amazon <").length - 1, items.length - direct);
+    assert.match(html, /aria-label="View [^"]+ on Amazon"/);
+  } finally {
+    items[0] = original;
+  }
 });
 
 // --- click events -------------------------------------------------------------

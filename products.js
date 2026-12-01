@@ -55,6 +55,27 @@ export function amazonUrl(query, maxPrice, tag) {
   return url.toString();
 }
 
+// An ASIN is the 10-character product ID in an Amazon URL, after /dp/.
+const ASIN_PATTERN = /^[A-Z0-9]{10}$/;
+
+export function amazonProductUrl(asin, tag) {
+  if (!ASIN_PATTERN.test(asin)) {
+    throw new Error(`amazonProductUrl: "${asin}" is not a valid ASIN (10 uppercase letters or digits).`);
+  }
+  const url = new URL(`https://www.amazon.com/dp/${asin}`);
+  if (tag) url.searchParams.set("tag", tag);
+  return url.toString();
+}
+
+// An item with an asin links straight to that product; an item without one
+// falls back to a search for its query. Keep the query on every item, so a
+// delisted product can go back to a search by deleting its asin. On a guide
+// that makes a price claim, maxPrice only caps the search fallback: an item
+// with an asin must be checked against the claim by hand.
+export function productUrl(item, tag) {
+  return item.asin ? amazonProductUrl(item.asin, tag) : amazonUrl(item.query, item.maxPrice, tag);
+}
+
 export function renderProductGrid(key) {
   const items = collections[key];
   const tag = amazonTagFor(key);
@@ -63,13 +84,17 @@ export function renderProductGrid(key) {
       `renderProductGrid: unknown collection "${key}". Registered keys: ${Object.keys(collections).join(", ")}.`
     );
   }
-  return items.map((item, index) => `
+  return items.map((item, index) => {
+    const label = item.asin ? `View ${item.name} on Amazon` : `See ${item.name} options on Amazon`;
+    const text = item.asin ? "View on Amazon" : "See options on Amazon";
+    return `
     <article class="product-card" id="item-${index + 1}" data-category="${escapeHtml(item.category)}">
       <span class="product-number" aria-hidden="true">${index + 1}</span>
       <h3>${escapeHtml(item.name)}</h3>
       <p>${escapeHtml(item.reason)}</p>
       <p class="product-tip"><strong>What to look for:</strong> ${escapeHtml(item.tip)}</p>
-      <a class="button button-primary" href="${escapeHtml(amazonUrl(item.query, item.maxPrice, tag))}" target="_blank" rel="sponsored nofollow noopener" data-amazon-item="${escapeHtml(item.name)}" data-amazon-position="${index + 1}" aria-label="See ${escapeHtml(item.name)} options on Amazon">See options on Amazon <span aria-hidden="true">↗</span></a>
+      <a class="button button-primary" href="${escapeHtml(productUrl(item, tag))}" target="_blank" rel="sponsored nofollow noopener" data-amazon-item="${escapeHtml(item.name)}" data-amazon-position="${index + 1}" aria-label="${escapeHtml(label)}">${text} <span aria-hidden="true">↗</span></a>
     </article>
-  `.trim()).join("");
+  `.trim();
+  }).join("");
 }

@@ -61,6 +61,7 @@ body::before {
 }
 
 a { color: inherit; }
+::selection { color: var(--navy); background: var(--accent-soft); }
 img { max-width: 100%; }
 button, a { -webkit-tap-highlight-color: transparent; }
 
@@ -119,7 +120,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   font-size: .92rem;
 }
 
-.brand small { display: block; color: var(--teal); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .63rem; }
+.brand small { display: block; color: var(--teal); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .7rem; }
 
 .nav-links { display: flex; align-items: center; gap: 1.4rem; }
 .nav-links a { text-decoration: none; font-size: .92rem; font-weight: 700; }
@@ -192,6 +193,7 @@ p { margin-top: 0; }
 .button-primary { color: white; background: var(--navy); }
 .button-secondary { background: transparent; }
 .button-coral { color: white; background: var(--coral); border-color: var(--coral); }
+.button-on-dark { color: white; border-color: white; }
 
 .home-art {
   border-radius: 40px 40px 40px 10px;
@@ -244,7 +246,7 @@ p { margin-top: 0; }
   min-height: 410px;
   padding: 2.5rem;
   color: white;
-  background: linear-gradient(140deg, rgba(7, 27, 45, .68), rgba(7, 27, 45, .88));
+  background: linear-gradient(160deg, rgba(7, 27, 45, .62), rgba(7, 27, 45, .9));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -269,12 +271,16 @@ p { margin-top: 0; }
 .featured-visual .guide-art svg { width: 100%; height: 100%; }
 
 .featured-visual .number { font-family: var(--font-display); font-size: 7.5rem; line-height: .8; }
-.featured-visual p { max-width: 260px; font-weight: 800; }
+/* The auto top margin pulls the caption down to sit with the meta line. */
+.featured-visual p { max-width: 260px; margin: auto 0 .35rem; font-size: 1.15rem; font-weight: 800; }
 .featured-copy { padding: clamp(2rem, 5vw, 4.2rem); }
 .featured-copy p { color: var(--muted); }
 
 .chip-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.2rem 0 1.8rem; }
 .chip { padding: .32rem .62rem; border-radius: 999px; color: var(--teal); background: var(--sky); font-weight: 800; font-size: .76rem; }
+a.chip { padding: .45rem .8rem; text-decoration: none; transition: background .18s ease, color .18s ease; }
+a.chip:hover { color: white; background: var(--teal); }
+a.chip:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 
 /* The home page's guide list: one group per category, each a heading over a
    grid of compact cards. A card is the guide's art as a thumbnail beside its
@@ -420,7 +426,7 @@ p { margin-top: 0; }
 .newsletter p { color: var(--sky); margin-bottom: 0; }
 
 .page-hero { padding: 5rem 0 3rem; }
-.page-hero h1 { max-width: 920px; font-size: clamp(2.7rem, 7vw, 5rem); margin-bottom: 1rem; }
+.page-hero h1 { max-width: 920px; font-size: clamp(2.5rem, 6vw, 4.25rem); margin-bottom: 1rem; text-wrap: balance; }
 .page-hero .lede { max-width: 760px; color: var(--muted); font-size: 1.15rem; }
 
 .page-hero-grid {
@@ -471,7 +477,7 @@ body[style*="#b8536b"] { --accent-ink: #943f54; }  /* whimsical kitchen 6.30:1 *
   align-items: start;
 }
 
-.guide-intro { font-size: 1.08rem; }
+.guide-intro { max-width: 70ch; font-size: 1.08rem; }
 .guide-intro strong { color: var(--navy); }
 
 .toc {
@@ -486,6 +492,17 @@ body[style*="#b8536b"] { --accent-ink: #943f54; }  /* whimsical kitchen 6.30:1 *
 .toc strong { border-left: 3px solid var(--accent); padding-left: .55rem; }
 .toc a { display: block; padding: .25rem 0; color: var(--teal); text-decoration: none; font-size: .9rem; }
 .toc a:hover, .toc a:focus-visible { color: var(--accent-ink); }
+.toc-label {
+  display: block;
+  margin-top: .8rem;
+  padding-top: .8rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 700;
+}
+/* Set by main.js while that section is on screen. */
+.toc a[aria-current="location"] { color: var(--navy); font-weight: 700; }
 
 .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; margin-top: 2rem; }
 
@@ -541,7 +558,7 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
   background: var(--sky);
 }
 .related-callout { background: var(--accent-soft); }
-.related-callout p { color: #365463; }
+.related-callout p { max-width: 62ch; color: #365463; }
 .related-callout .button-row { display: flex; flex-wrap: wrap; gap: .8rem; }
 
 .related-callout::after {
@@ -565,7 +582,7 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
   background: white;
 }
 .bounty-callout h2 { margin-top: .2rem; font-size: 1.5rem; }
-.bounty-callout p { color: #43586a; }
+.bounty-callout p { max-width: 70ch; color: #43586a; }
 .bounty-fine { margin: .9rem 0 0; font-size: .82rem; }
 
 .prose { max-width: 780px; }
@@ -618,6 +635,12 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
   .section { padding: 3rem 0; }
   .page-hero { padding: 2.5rem 0 1.5rem; }
   .guide-card { grid-template-columns: 88px minmax(0, 1fr); }
+  .toc a { padding: .55rem 0; }
+  .category-card { padding: 1.25rem; }
+  .category-card .icon { margin-bottom: .6rem; }
+  .category-card .category-icon { width: 36px; height: 36px; }
+  .category-card h3 { margin-bottom: .4rem; }
+  .category-count { padding-top: .6rem; }
   .product-grid { gap: .9rem; }
 }
 

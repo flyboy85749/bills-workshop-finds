@@ -27,6 +27,38 @@ function setYear() {
   document.querySelectorAll("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
 }
 
+// Marks the table-of-contents link for the section being read. The current
+// section is the last one whose heading has scrolled above the sticky header.
+function setupTocHighlight() {
+  const links = [...document.querySelectorAll('.toc a[href^="#"]')]
+    .map(link => ({ link, target: document.getElementById(decodeURIComponent(link.hash.slice(1))) }))
+    .filter(entry => entry.target);
+  if (links.length === 0) return;
+
+  let current = null;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    let next = null;
+    for (const entry of links) {
+      if (entry.target.getBoundingClientRect().top <= 140) next = entry;
+    }
+    if (next === current) return;
+    current?.link.removeAttribute("aria-current");
+    next?.link.setAttribute("aria-current", "location");
+    current = next;
+  };
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  };
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue, { passive: true });
+  update();
+}
+
 hydrateLinks();
 setupNavigation();
 setYear();
+setupTocHighlight();

@@ -44,7 +44,21 @@ middle-click on an Amazon link, with `guide`, `kind` (`product` or `list`), `ite
 The decision logic is in `clicks.js`. Nothing is recorded until Web Analytics is enabled on the
 `bills-workshop-finds` project in the Vercel dashboard (Analytics tab).
 
-Remaining optional improvement: replace the search-based recommendations with specific reviewed products.
+### Specific products
+
+Each product card links to an Amazon search for its `query` by default. To send a card to one
+specific product instead, add its ASIN (the 10-character ID after `/dp/` in the product's URL) to
+the item in `guides/<guide>.js`:
+
+```js
+  query: "dog paw print ornament kit clay",
+  asin: "B0XXXXXXXX",
+```
+
+The button then reads "View on Amazon" and links to `amazon.com/dp/<ASIN>` with the guide's tag.
+Keep the `query`: deleting the `asin` turns a delisted product back into a search. A malformed ASIN
+fails the build. On a guide with a price claim in its title, `maxPrice` only caps the search
+fallback, so check a specific product's price against the claim yourself.
 
 Add the Pinterest account to the Amazon Associates approved social profiles before promoting there.
 

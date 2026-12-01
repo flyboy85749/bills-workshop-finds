@@ -28,25 +28,35 @@ function setYear() {
 }
 
 // Marks the table-of-contents link for the section being read. The current
-// section is the last one whose heading has scrolled above the sticky header.
+// section is the last one whose heading has scrolled above the sticky
+// header. In the one-column layout the contents are a sticky strip under
+// the header (styles.css), so the line sits below the strip, and the strip
+// scrolls sideways to keep the marked link in view.
 function setupTocHighlight() {
+  const toc = document.querySelector(".toc");
   const links = [...document.querySelectorAll('.toc a[href^="#"]')]
     .map(link => ({ link, target: document.getElementById(decodeURIComponent(link.hash.slice(1))) }))
     .filter(entry => entry.target);
-  if (links.length === 0) return;
+  if (!toc || links.length === 0) return;
 
+  const strip = window.matchMedia("(max-width: 860px)");
   let current = null;
   let queued = false;
   const update = () => {
     queued = false;
+    const line = strip.matches ? toc.getBoundingClientRect().bottom + 24 : 140;
     let next = null;
     for (const entry of links) {
-      if (entry.target.getBoundingClientRect().top <= 140) next = entry;
+      if (entry.target.getBoundingClientRect().top <= line) next = entry;
     }
     if (next === current) return;
     current?.link.removeAttribute("aria-current");
     next?.link.setAttribute("aria-current", "location");
     current = next;
+    if (next && strip.matches) {
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      toc.scrollTo({ left: next.link.offsetLeft - 16, behavior: still ? "auto" : "smooth" });
+    }
   };
   const queue = () => {
     if (queued) return;

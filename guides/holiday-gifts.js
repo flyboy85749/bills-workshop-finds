@@ -5,8 +5,8 @@ export const holidayGifts = [
     query: "dog paw print ornament kit clay",
     asin: "B0D9SXSY5P",
     reason:
-      "The first Christmas with a dog, and every Christmas after it, gets one object that is unmistakably theirs. The print takes a minute to make and the ornament outlasts the dog by decades.",
-    tip: "Most kits ship air-dry clay, which is easier to use and shrinks as it dries — press the print deeper than looks necessary and dry it flat, or a shallow print closes up. An oven-bake polymer kit holds finer detail and barely shrinks if they are willing to use the oven. Either way the print wants doing early in the day, well before it goes near a tree."
+      "The first Christmas with a dog, and every Christmas after it, gets one object that is unmistakably theirs. The print takes a minute to make and the ornament outlasts the dog by decades. This kit makes two, with letter stamps for the name and date, paints, and stands, so one can hang on the tree and the other stay out all year.",
+    tip: "The clay is air-dry, which means no oven but up to four days of drying before it can be painted — so make the prints at least a week before the ornament needs to be on the tree. Press the paw deeper than looks necessary and dry it flat, or a shallow print softens as it dries. Stamp the name and date while the clay is still soft, and leave the paint until it is completely dry, because the water-based paint will not sit right on damp clay."
   },
   {
     category: "for the dog lover",

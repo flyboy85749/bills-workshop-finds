@@ -230,6 +230,14 @@ for (const guide of GUIDES) {
     }
   }
 
+  // Every in-page link must land somewhere, including the group headings a
+  // grouped guide's jump nav points at.
+  for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) {
+    if (!html.includes(`id="${target}"`)) {
+      fail(`a link targets #${target} but no element has that id`);
+    }
+  }
+
   if (guide.contains && !html.includes(guide.contains)) {
     fail(`expected to find "${guide.contains}" but it is missing`);
   }

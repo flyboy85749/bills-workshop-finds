@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { SITE, TRACKING_IDS, PER_GUIDE_TRACKING, amazonTagFor } from "../site.js";
-import { collections, amazonUrl, amazonProductUrl, productUrl, renderProductGrid } from "../products.js";
+import { collections, amazonUrl, amazonProductUrl, productUrl, renderProductGrid, GROUPED_GUIDES, groupId } from "../products.js";
 import { clickProperties, guideFromPath, trackAmazonClicks, CLICK_EVENT } from "../clicks.js";
 import { buildSitemapXml, pagePath, pageUrl } from "../sitemap.js";
 
@@ -202,4 +202,31 @@ test("buildSitemapXml lists each page once, in order, with no lastmod", () => {
 
 test("buildSitemapXml escapes XML special characters", () => {
   assert.match(buildSitemapXml("https://e.com", ["a&b.html"]), /<loc>https:\/\/e.com\/a&amp;b<\/loc>/);
+});
+
+// --- grouped guides ------------------------------------------------------------
+
+test("a grouped guide renders one headed section per person, keeping card ids and positions", () => {
+  const items = collections["holiday-gifts"];
+  const html = renderProductGrid("holiday-gifts");
+  const categories = [...new Set(items.map(item => item.category))];
+  assert.equal(html.split('class="product-group"').length - 1, categories.length);
+  for (const category of categories) {
+    assert.match(html, new RegExp(`<h2 id="${groupId(category)}">`));
+  }
+  assert.equal(html.split('class="product-card"').length - 1, items.length);
+  assert.match(html, /id="item-1"/);
+  assert.match(html, new RegExp(`data-amazon-position="${items.length}"`));
+});
+
+test("guides that are not grouped still render a flat grid", () => {
+  for (const key of Object.keys(collections)) {
+    if (GROUPED_GUIDES.has(key)) continue;
+    assert.ok(!renderProductGrid(key).includes("product-group"), key);
+  }
+});
+
+test("groupId turns a category into a stable heading id", () => {
+  assert.equal(groupId("for the dog lover"), "for-the-dog-lover");
+  assert.equal(groupId("For the first place!"), "for-the-first-place");
 });

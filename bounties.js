@@ -77,7 +77,11 @@ export const PLACEMENTS = {
   "hotel-room-essentials": "audible-trial",
   "travel-essentials": "audible-trial",
   "adventure-travel-essentials": "audible-trial",
-  "holiday-gifts": "prime-trial",
+  "holiday-gifts": {
+    bounty: "prime-trial",
+    body:
+      "Three gifts here are made to order: the dog stocking, the coordinates keychain and the airport glass. Order those first and check each seller's ship-by date, because the maker sets it, not Amazon. The rest are stock items. If you are not a Prime member, a free trial gets you Prime's faster free shipping on eligible items while you finish the list."
+  },
   "holiday-gifts-audible-gift": { guide: "holiday-gifts", bounty: "audible-gift" },
   "first-apartment-tools": {
     bounty: "prime-young-adult-trial",

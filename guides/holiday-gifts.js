@@ -10,11 +10,11 @@ export const holidayGifts = [
   },
   {
     category: "for the dog lover",
-    name: "Dog treat advent calendar",
-    query: "dog treat advent calendar",
+    name: "Clip-on LED collar light",
+    query: "rechargeable LED dog collar clip light",
     reason:
-      "Twenty-four days of a dog losing its mind at a cardboard door. It entertains the owner more than the dog, which is exactly what you want out of December.",
-    tip: "Most calendars are filled for medium dogs, and a treat sized for a labrador is a choking hazard for a chihuahua — if you do not know the dog, the small-breed version is the safe default. It is only worth buying if it can arrive by the 1st — a calendar that turns up on the 6th has lost a quarter of its point, so check the delivery date before you order."
+      "From now until March the evening walk happens in the dark. A light on the collar means drivers can see the dog, and the owner can see where the dog went in an unlit field.",
+    tip: "Get a rechargeable one, ideally USB-C, because coin-cell lights die mid-walk and nobody keeps spares. A clip that grips the collar or harness ring fits every dog, so you do not need to know the size; the light-up collars that replace the collar do. Look for a water-resistance rating, since the walks that need a light are also the wet ones, and a steady mode as well as flashing, because a strobe in the dark gets old within a week."
   },
   {
     category: "for the dog lover",
@@ -22,7 +22,7 @@ export const holidayGifts = [
     query: "personalized dog Christmas stocking",
     reason:
       "Every other stocking on the mantel has a name on it. This is the one that says the dog counts as family, in embroidery, permanently.",
-    tip: "Embroidery adds production time on top of shipping, and the queue gets longer every week after Halloween, so check the seller's stated ship-by date before you order. If you are not certain how they spell the dog's name, a breed silhouette without a name is the safer buy."
+    tip: "Embroidery adds production time on top of shipping, and the queue gets longer every week after Halloween, so check the seller's stated ship-by date before you order. If you are not certain how they spell the dog's name, a breed silhouette without a name is the safer buy. It is also the fallback once the seller's ship-by date has passed: an unpersonalized stocking ships from stock."
   },
   {
     category: "for the flight attendant",

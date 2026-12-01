@@ -276,35 +276,49 @@ p { margin-top: 0; }
 .chip-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.2rem 0 1.8rem; }
 .chip { padding: .32rem .62rem; border-radius: 999px; color: var(--teal); background: var(--sky); font-weight: 800; font-size: .76rem; }
 
-.guide-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+/* The home page's guide list: one group per category, each a heading over a
+   grid of compact cards. A card is the guide's art as a thumbnail beside its
+   title and one line of description; the title link covers the whole card. */
+.guide-groups { margin-top: 3.5rem; }
+.guide-group + .guide-group { margin-top: 2.75rem; }
+.guide-group > h3 {
+  margin-bottom: 1rem;
+  padding-bottom: .55rem;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  scroll-margin-top: 96px;
+}
+
+.guide-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .guide-card {
-  display: flex;
-  flex-direction: column;
-  padding: 1.7rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  padding: 1rem;
   border: 1px solid rgba(16, 42, 67, .12);
   border-radius: 20px;
   background: rgba(255,255,255,.66);
-  overflow: hidden;
   transition: transform .18s ease, box-shadow .18s ease;
 }
-.guide-card p { color: var(--muted); }
-.guide-card .button { align-self: flex-start; }
-
-/* The build injects the badge's markup inside the [data-guide-badge] marker
-   div, which is .guide-card's actual flex item; .guide-badge itself is just
-   a block child of that marker. So the auto top margin that pushes the art
-   and the button below it down to the card's foot -- lining both up across a
-   row of cards with different text lengths -- has to live on the marker, not
-   here. .guide-badge keeps the negative side margins, which cancel
-   .guide-card's 1.7rem padding so the art bleeds to the card edges while the
-   copy stays inset. */
-.guide-card > [data-guide-badge] { margin-top: auto; }
+.guide-card h4 {
+  margin: .1rem 0 .4rem;
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+.guide-card h4 a { color: inherit; text-decoration: none; }
+.guide-card h4 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.guide-card p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.5; }
 
 .guide-badge {
   color: var(--accent);
-  margin: 0 -1.7rem 1.2rem;
   background: var(--accent-soft);
-  border-block: 1px solid rgba(16, 42, 67, .12);
+  border: 1px solid rgba(16, 42, 67, .12);
+  border-radius: 12px;
   line-height: 0;
   overflow: hidden;
 }
@@ -312,7 +326,10 @@ p { margin-top: 0; }
 .guide-badge svg { width: 100%; height: auto; display: block; transition: transform .3s ease; }
 
 .guide-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-.guide-card:hover .guide-badge svg { transform: scale(1.03); }
+.guide-card:hover h4 a { text-decoration: underline; text-underline-offset: .18em; }
+.guide-card:hover .guide-badge svg { transform: scale(1.04); }
+.guide-card:has(a:focus-visible) { outline: 3px solid var(--teal); outline-offset: 3px; }
+.guide-card h4 a:focus-visible { outline: none; }
 
 .category-grid, .values-grid {
   display: grid;
@@ -360,14 +377,28 @@ p { margin-top: 0; }
   box-shadow: 0 2px 0 rgba(16, 42, 67, .04);
 }
 
-.category-card, .value-card {
+/* Category cards link to their group in the guide list, so only they lift
+   on hover; the value cards are plain text and stay still. */
+.category-card {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
   transition: transform .18s ease, box-shadow .18s ease;
 }
-
-.category-card:hover, .value-card:hover {
+.category-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 30px rgba(16, 42, 67, .1);
 }
+.category-card:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.category-count {
+  margin-top: auto;
+  padding-top: 1rem;
+  color: var(--teal);
+  font-size: .9rem;
+  font-weight: 800;
+}
+.category-card:hover .category-count { text-decoration: underline; text-underline-offset: .18em; }
 
 .product-card { transition: transform .18s ease, box-shadow .18s ease; }
 .product-card:hover {
@@ -586,7 +617,7 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
   .footer-grid { gap: 1.2rem; }
   .section { padding: 3rem 0; }
   .page-hero { padding: 2.5rem 0 1.5rem; }
-  .guide-badge { margin: 0 -1.7rem 1rem; }
+  .guide-card { grid-template-columns: 88px minmax(0, 1fr); }
   .product-grid { gap: .9rem; }
 }
 

@@ -3,6 +3,7 @@ export const whimsicalKitchenFinds = [
     category: "whimsy you'd use daily",
     name: "Nesting-doll measuring cups",
     query: "nesting measuring cups matryoshka stacking set",
+    asin: "B002L162FS",
     reason: "Measuring cups live in a drawer looking like nothing, and a set that stacks into a single painted figure is the rare novelty that takes up less space than the thing it replaced.",
     tip: "Check that the measurements are molded or stamped into the cup rather than printed on the outside. Printed markings come off in a dishwasher within a few months and leave you with a decorative object you can no longer measure with. Confirm the set covers quarter through full cup — several of these skip a size to make the nesting work."
   },
@@ -38,6 +39,7 @@ export const whimsicalKitchenFinds = [
     category: "dressing the counter",
     name: "Illustrated flour-sack tea towels",
     query: "flour sack tea towels printed cotton set of 4",
+    asin: "B0F9YQZLK2",
     reason: "Tea towels are consumable — they stain, they get used on a hot pan — so this is a place to be playful without committing to anything, and flour-sack cotton genuinely dries better than terry.",
     tip: "Look for 100% cotton flour sack and a stated weight; the thin printed ones sold as decorative are barely absorbent and are meant to hang. Wash before first use, because the sizing that makes them look crisp in the photo also makes them repel water until it is gone."
   },
@@ -45,6 +47,7 @@ export const whimsicalKitchenFinds = [
     category: "dressing the counter",
     name: "Sculptural cast bottle opener",
     query: "cast iron brass bottle opener sculptural novelty",
+    asin: "B002F5EG6C",
     reason: "A bottle opener is lost the moment it goes in a drawer, and one heavy enough to sit on the counter as an object is one you can always find.",
     tip: "Weight is the whole quality signal here. Solid cast brass or iron holds up indefinitely; the same shapes exist as zinc alloy with a brass-colored plating, which flakes at the lip within a year and is noticeably lighter. If the listing does not state the metal and the weight, it is the plated version."
   }

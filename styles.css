@@ -230,6 +230,10 @@ p { margin-top: 0; }
 .section-heading { max-width: 720px; margin-bottom: 2.5rem; }
 .section-heading p { color: var(--muted); font-size: 1.05rem; }
 
+/* The seasonal feature sits right under the hero, ahead of the category
+   picker, so it only needs a short lead-in of its own. */
+.section-featured { padding-block: clamp(1.5rem, 3vw, 2.5rem) 0; }
+
 .featured-guide {
   display: grid;
   grid-template-columns: .78fr 1.22fr;
@@ -287,7 +291,6 @@ a.chip:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 /* The home page's guide list: one group per category, each a heading over a
    grid of compact cards. A card is the guide's art as a thumbnail beside its
    title and one line of description; the title link covers the whole card. */
-.guide-groups { margin-top: 3.5rem; }
 .guide-group + .guide-group { margin-top: 2.75rem; }
 .guide-group > h3 {
   margin-bottom: 1rem;

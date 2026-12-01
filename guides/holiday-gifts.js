@@ -3,7 +3,7 @@ export const holidayGifts = [
     category: "for the dog lover",
     name: "Paw-print ornament kit",
     query: "dog paw print ornament kit clay",
-    asin: "B000CQ1CF4",
+    asin: "B0D9SXSY5P",
     reason:
       "The first Christmas with a dog, and every Christmas after it, gets one object that is unmistakably theirs. The print takes a minute to make and the ornament outlasts the dog by decades.",
     tip: "Most kits ship air-dry clay, which is easier to use and shrinks as it dries — press the print deeper than looks necessary and dry it flat, or a shallow print closes up. An oven-bake polymer kit holds finer detail and barely shrinks if they are willing to use the oven. Either way the print wants doing early in the day, well before it goes near a tree."
@@ -45,7 +45,7 @@ export const holidayGifts = [
     category: "for the flight attendant",
     name: "Portable white noise machine",
     query: "portable white noise machine travel",
-    asin: "B07ML45FCQ",
+    asin: "B07RWRJ4XW",
     reason:
       "Hotel sleep gets broken by housekeeping carts, corridor doors and whoever is in the room above. A machine running all night covers all three, which matters when the van leaves at four.",
     tip: "Get one built on a real fan or a long mechanical loop rather than a short digital sample — the loop point is audible in a quiet room and it is what wakes people. USB-powered models travel best; anything with a wall plug loses to foreign outlets."

@@ -25,6 +25,7 @@ export const dogGifts = [
     category: "care",
     name: "Programmable automatic feeder",
     query: "automatic dog feeder programmable portion control battery backup",
+    asin: "B0953SDCRG",
     reason: "Scheduled portions keep a dog on routine through a four-day trip whether or not the sitter arrives exactly on time.",
     tip: "Insist on battery backup. A power cut while the owner is away is the failure that actually matters."
   },

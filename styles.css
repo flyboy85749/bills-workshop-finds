@@ -505,6 +505,9 @@ body[style*="#b8536b"] { --accent-ink: #943f54; }  /* whimsical kitchen 6.30:1 *
 }
 /* Set by main.js while that section is on screen. */
 .toc a[aria-current="location"] { color: var(--navy); font-weight: 700; }
+/* A contents link can carry a shorter label for the phone and tablet strip,
+   where "For the ..." on every chip leaves room for only two of them. */
+.toc-short { display: none; }
 
 .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; margin-top: 2rem; }
 
@@ -522,6 +525,12 @@ body[style*="#b8536b"] { --accent-ink: #943f54; }  /* whimsical kitchen 6.30:1 *
   scroll-margin-top: 96px;
 }
 .product-trio { display: grid; gap: 1.1rem; }
+.product-trio .product-card p { max-width: 58ch; }
+/* Stacked cards in a column wider than a phone: a full-width button would
+   stretch to ~700px, so it sizes to its label instead. */
+@container (min-width: 520px) and (max-width: 819.98px) {
+  .product-trio .product-card .button { width: auto; align-self: flex-start; padding-inline: 1.4rem; }
+}
 /* Three across only once "See options on Amazon" fits on one line in a
    card; narrower columns stack the trio instead of wrapping the button. */
 @container (min-width: 820px) {
@@ -648,7 +657,8 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
     backdrop-filter: blur(16px);
   }
   .toc::-webkit-scrollbar { display: none; }
-  .toc strong, .toc-label, .toc a:not([href^="#"]) { display: none; }
+  .toc strong, .toc-label, .toc a:not([href^="#"]), .toc-long { display: none; }
+  .toc-short { display: inline; }
   .toc a {
     flex: none;
     display: inline-flex;
@@ -694,6 +704,9 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
   .section { padding: 3rem 0; }
   .page-hero { padding: 2.5rem 0 1.5rem; }
   .guide-card { grid-template-columns: 88px minmax(0, 1fr); }
+  /* Tighter chips so three people fit across a phone strip. */
+  .toc { gap: .4rem; }
+  .toc a { padding: 0 .7rem; font-size: .86rem; }
   .category-card { padding: 1.25rem; }
   .category-card .icon { margin-bottom: .6rem; }
   .category-card .category-icon { width: 36px; height: 36px; }

@@ -76,6 +76,53 @@ export function productUrl(item, tag) {
   return item.asin ? amazonProductUrl(item.asin, tag) : amazonUrl(item.query, item.maxPrice, tag);
 }
 
+// Guides organized by who each gift is for. Their cards render as one headed
+// group per category, in data order, instead of one flat grid. Every other
+// guide keeps the flat grid. A grouped guide's page uses the
+// "product-groups" container class rather than "product-grid".
+export const GROUPED_GUIDES = new Set(["holiday-gifts"]);
+
+// "for the dog lover" -> "for-the-dog-lover". The jump nav links to this id.
+export function groupId(category) {
+  return String(category).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function renderCard(item, index, tag) {
+  const label = item.asin ? `View ${item.name} on Amazon` : `See ${item.name} options on Amazon`;
+  const text = item.asin ? "View on Amazon" : "See options on Amazon";
+  return `
+    <article class="product-card" id="item-${index + 1}" data-category="${escapeHtml(item.category)}">
+      <span class="product-number" aria-hidden="true">${index + 1}</span>
+      <h3>${escapeHtml(item.name)}</h3>
+      <p>${escapeHtml(item.reason)}</p>
+      <p class="product-tip"><strong>What to look for:</strong> ${escapeHtml(item.tip)}</p>
+      <a class="button button-primary" href="${escapeHtml(productUrl(item, tag))}" target="_blank" rel="sponsored nofollow noopener" data-amazon-item="${escapeHtml(item.name)}" data-amazon-position="${index + 1}" aria-label="${escapeHtml(label)}">${text} <span aria-hidden="true">↗</span></a>
+    </article>
+  `.trim();
+}
+
+// Groups must be contiguous in the data: a category that reappears later
+// would render as a second group with a duplicate heading id.
+function groupItems(key, items) {
+  const groups = [];
+  items.forEach((item, index) => {
+    const last = groups[groups.length - 1];
+    if (last && last.category === item.category) {
+      last.entries.push({ item, index });
+      return;
+    }
+    if (groups.some(group => group.category === item.category)) {
+      throw new Error(`renderProductGrid: "${key}" lists category "${item.category}" in two separate runs; keep each group's items together.`);
+    }
+    groups.push({ category: item.category, entries: [{ item, index }] });
+  });
+  return groups;
+}
+
+function capitalize(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 export function renderProductGrid(key) {
   const items = collections[key];
   const tag = amazonTagFor(key);
@@ -84,17 +131,16 @@ export function renderProductGrid(key) {
       `renderProductGrid: unknown collection "${key}". Registered keys: ${Object.keys(collections).join(", ")}.`
     );
   }
-  return items.map((item, index) => {
-    const label = item.asin ? `View ${item.name} on Amazon` : `See ${item.name} options on Amazon`;
-    const text = item.asin ? "View on Amazon" : "See options on Amazon";
+  if (!GROUPED_GUIDES.has(key)) {
+    return items.map((item, index) => renderCard(item, index, tag)).join("");
+  }
+  return groupItems(key, items).map(({ category, entries }) => {
+    const id = groupId(category);
     return `
-    <article class="product-card" id="item-${index + 1}" data-category="${escapeHtml(item.category)}">
-      <span class="product-number" aria-hidden="true">${index + 1}</span>
-      <h3>${escapeHtml(item.name)}</h3>
-      <p>${escapeHtml(item.reason)}</p>
-      <p class="product-tip"><strong>What to look for:</strong> ${escapeHtml(item.tip)}</p>
-      <a class="button button-primary" href="${escapeHtml(productUrl(item, tag))}" target="_blank" rel="sponsored nofollow noopener" data-amazon-item="${escapeHtml(item.name)}" data-amazon-position="${index + 1}" aria-label="${escapeHtml(label)}">${text} <span aria-hidden="true">↗</span></a>
-    </article>
+    <section class="product-group" aria-labelledby="${id}">
+      <h2 id="${id}">${escapeHtml(capitalize(category))}</h2>
+      <div class="product-trio">${entries.map(({ item, index }) => renderCard(item, index, tag)).join("")}</div>
+    </section>
   `.trim();
   }).join("");
 }

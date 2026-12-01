@@ -10,9 +10,9 @@ export const cozyFallFinds = [
   },
   {
     category: "warmth you wrap up in",
-    name: "Sherpa-lined house slippers",
+    name: "Fleece-lined house slippers",
     query: "sherpa lined house slippers rubber sole indoor outdoor",
-    asin: "B07VG878PF",
+    asin: "B083GCRMBP",
     maxPrice: 40,
     reason: "Cold floors are what actually make a house feel cold in October, and slippers fix that faster and cheaper than heating the room the floor is in.",
     tip: "Buy the ones with a real rubber outsole rather than a suede or fabric bottom. The fabric-soled pairs cannot go outside to the trash or the car, they go slick on tile, and they wear through at the ball of the foot by midwinter. Size up if the listing mentions memory foam — it compresses and the fit tightens."

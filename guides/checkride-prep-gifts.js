@@ -27,6 +27,7 @@ export const checkridePrepGifts = [
     category: "the oral",
     name: "Aviation flashcard deck",
     query: "private pilot oral exam flashcards",
+    asin: "1733151346",
     reason:
       "The oral is a two to three hour conversation, and the recall it needs — airspace, weather minimums, systems, limitations — is the kind that responds to short repeated sessions rather than long ones.",
     tip: "Cards work in the ten minutes before a lesson, which is when they will actually be used. If the recipient already has an app, skip this and buy from the flight-planning group instead — nobody drills twice."
@@ -35,6 +36,7 @@ export const checkridePrepGifts = [
     category: "the oral",
     name: "Repositionable index tabs",
     query: "repositionable index tabs writable",
+    asin: "B017HA44DY",
     reason:
       "Finding a regulation in a tabbed book takes seconds and finding it in an untabbed one takes minutes. Under examiner questioning, that difference reads as knowing versus not knowing.",
     tip: "Get the repositionable kind, not permanent adhesive. Tabs get moved constantly while studying, and the regulation that mattered in week one is rarely the one that matters in week six."
@@ -75,6 +77,7 @@ export const checkridePrepGifts = [
     category: "checkride day",
     name: "Aircraft document and weight-balance binder",
     query: "aircraft document binder pilot",
+    asin: "B08T1MKKB1",
     reason:
       "Before flying, the applicant has to produce the aircraft's registration, airworthiness certificate, weight and balance data and the maintenance status. Fumbling in a glovebox for it is a rough way to start.",
     tip: "Get a binder with clear sleeves rather than a folder. Documents that live loose in an aircraft get creased, coffee-stained and eventually lost, and replacing an airworthiness certificate is not a quick errand."
@@ -83,6 +86,7 @@ export const checkridePrepGifts = [
     category: "checkride day",
     name: "Rechargeable AA battery set",
     query: "rechargeable AA batteries with charger",
+    asin: "B00JHKSMJU",
     reason:
       "Active noise reduction headsets eat AA cells, and a checkride is a long day with the headset on the whole time. A set going flat in the run-up is a preventable, memorable problem.",
     tip: "Buy low-self-discharge cells, the kind sold precharged. Ordinary rechargeables lose most of their charge sitting in a flight bag for a month, which is exactly how a spare set gets stored."
@@ -107,6 +111,7 @@ export const checkridePrepGifts = [
     category: "after the pass",
     name: "Pilot certificate and medical wallet",
     query: "pilot certificate holder wallet",
+    asin: "B0DHKZYG21",
     reason:
       "A certificated pilot has to carry the certificate, a medical and a photo ID on every flight. Loose in a flight bag, the plastic certificate warps and the paper medical disintegrates.",
     tip: "Make sure it holds three items, not two. Plenty of holders are cut for a certificate and an ID and leave the medical to fold in behind, which is how medicals get lost."

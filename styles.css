@@ -788,3 +788,15 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
 @media (max-width: 860px) {
   .hero-art-link { max-width: 520px; }
 }
+
+/* Holiday guide: the five people are tappable in the hero, before the
+   disclosure; they jump within the page, so no paid link comes first. */
+.hero-people { margin: 0 0 1.25rem; }
+/* A guide with no intro paragraph starts its first group right under the
+   strip, instead of stacking the section padding and the groups margin. */
+.guide-layout article > .product-groups:first-child { margin-top: 0; }
+@media (max-width: 680px) {
+  /* One line of disclosure on phones; the full wording is a tap away. */
+  .disclosure-extra { display: none; }
+  .page-hero-copy .disclosure-note { padding: .7rem .9rem; }
+}

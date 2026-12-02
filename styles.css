@@ -743,7 +743,10 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
    end in a dead end on phones, where the sidebar's guide links are hidden. */
 .guide-next { margin-top: 2.5rem; }
 .guide-next h2 { margin-bottom: 0; font-size: 1.5rem; }
-.guide-next .chip-row { margin-bottom: 0; }
+/* Links that leave for another guide read as links, not as the in-page
+   person chips higher up, and carry the guide's real title. */
+.guide-next-list { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; gap: 0; }
+.guide-next-list a { display: inline-block; padding: .55rem 0; color: var(--ink); font-weight: 700; text-underline-offset: .18em; }
 
 /* December hero: a step below the default h1 so the holiday headline does
    not take half the first screen, and the guide's own scene beside it. */
@@ -759,6 +762,11 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
 /* Holiday guide: the five people are tappable in the hero, before the
    disclosure; they jump within the page, so no paid link comes first. */
 .hero-people { margin: 0 0 1.25rem; }
+/* On phones the sticky person strip carries the same five links one scroll
+   later, so the hero drops its copy and the list button reaches screen one. */
+@media (max-width: 860px) { .hero-people { display: none; } }
+/* The homepage's "See all 15 gifts" lands here: the disclosure, then the list. */
+#gifts { scroll-margin-top: 96px; }
 /* A guide with no intro paragraph starts its first group right under the
    strip, instead of stacking the section padding and the groups margin. */
 .guide-layout article > .product-groups:first-child { margin-top: 0; }
@@ -780,3 +788,7 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
 /* Home page Etsy block: the digital tools link is secondary in December. */
 .newsletter .newsletter-aside { margin-top: .9rem; font-size: .92rem; }
 .newsletter-aside a { color: white; text-underline-offset: .18em; }
+
+/* Holiday guide: the Etsy line under a trio whose person the shop designs for. */
+.product-group .group-etsy { margin: 1rem 0 0; color: var(--muted); font-size: .95rem; }
+.group-etsy a { color: var(--ink); font-weight: 700; text-underline-offset: .18em; }

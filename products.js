@@ -1,4 +1,4 @@
-import { amazonTagFor } from "./site.js";
+import { amazonTagFor, SITE } from "./site.js";
 import { travelEssentials } from "./guides/travel-essentials.js";
 import { dogGifts } from "./guides/flight-attendant-dog-gifts.js";
 import { classroomEssentials } from "./guides/elementary-classroom-essentials.js";
@@ -82,11 +82,26 @@ export function productUrl(item, tag) {
 // "product-groups" container class rather than "product-grid".
 export const GROUPED_GUIDES = new Set(["holiday-gifts"]);
 
-// A bounty callout that sits after a grouped guide's first group rather than
-// before the list, keyed by guide. The value is the callout's placement key
+// Bounty callouts that sit between a grouped guide's groups, keyed by guide,
+// then by the index of the group they follow. Each value is a placement key
 // in bounties.js. The grid emits the empty marker and the build fills it in,
 // because vite.config.js fills product grids before bounty callouts.
-export const CALLOUT_AFTER_FIRST_GROUP = { "holiday-gifts": "holiday-gifts" };
+// Holiday gifts: Prime after the first trio; the Audible gift, which needs no
+// shipping, after the third, so late-December shoppers meet it mid-page.
+export const CALLOUTS_AFTER_GROUP = {
+  "holiday-gifts": { 0: "holiday-gifts", 2: "holiday-gifts-audible-gift" }
+};
+
+// A one-line Etsy link closing the groups whose person the Etsy shop designs
+// for, keyed by guide, then by category. The value finishes "designs for …".
+export const ETSY_GROUP_LINKS = {
+  "holiday-gifts": {
+    "for the dog lover": "dog lovers",
+    "for the flight attendant": "flight attendants",
+    "for the student pilot": "pilots",
+    "for the teacher": "teachers"
+  }
+};
 
 // "for the dog lover" -> "for-the-dog-lover". The jump nav links to this id.
 export function groupId(category) {
@@ -157,14 +172,18 @@ export function renderProductGrid(key) {
   if (!GROUPED_GUIDES.has(key)) {
     return items.map((item, index) => renderCard(item, index, tag)).join("");
   }
-  const callout = CALLOUT_AFTER_FIRST_GROUP[key];
+  const callouts = CALLOUTS_AFTER_GROUP[key] || {};
+  const etsy = ETSY_GROUP_LINKS[key] || {};
   return groupItems(key, items).map(({ category, entries }, groupIndex) => {
     const id = groupId(category);
-    const after = groupIndex === 0 && callout ? `<div data-bounty-callout="${escapeHtml(callout)}"></div>` : "";
+    const callout = callouts[groupIndex];
+    const after = callout ? `<div data-bounty-callout="${escapeHtml(callout)}"></div>` : "";
+    const etsyLine = etsy[category] ? `
+      <p class="group-etsy">Something original: <a href="${escapeHtml(SITE.etsyShop)}" data-etsy-link target="_blank" rel="noopener">Bill's Workshop designs for ${escapeHtml(etsy[category])} on Etsy <span aria-hidden="true">↗</span></a></p>` : "";
     return `
     <section class="product-group" aria-labelledby="${id}">
       <h2 id="${id}">${escapeHtml(capitalize(category))}</h2>
-      <div class="product-trio">${entries.map(({ item, index }) => renderCard(item, index, tag)).join("")}</div>
+      <div class="product-trio">${entries.map(({ item, index }) => renderCard(item, index, tag)).join("")}</div>${etsyLine}
     </section>${after}
   `.trim();
   }).join("");

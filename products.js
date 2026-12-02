@@ -117,7 +117,8 @@ function renderCard(item, index, tag) {
         <summary>${rest ? "More and buying tips" : "Buying tips"}</summary>${rest ? `
         <p>${escapeHtml(rest)}</p>` : ""}
         <p class="product-tip"><strong>What to look for:</strong> ${escapeHtml(item.tip)}</p>
-      </details>
+      </details>${!item.asin && item.checkFor ? `
+      <p class="product-check"><strong>Check for:</strong> ${escapeHtml(item.checkFor)}</p>` : ""}
       <a class="button button-primary" href="${escapeHtml(productUrl(item, tag))}" target="_blank" rel="sponsored nofollow noopener" data-amazon-item="${escapeHtml(item.name)}" data-amazon-position="${index + 1}" aria-label="${escapeHtml(label)}">${text} <span aria-hidden="true">↗</span></a>
     </article>
   `.trim();

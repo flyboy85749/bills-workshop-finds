@@ -245,3 +245,11 @@ test("every card folds its tip behind a Buying tips summary", () => {
     assert.equal(html.split("What to look for:").length - 1, items.length, key);
   }
 });
+
+test("a search card with checkFor shows it above the button; a direct card never does", () => {
+  const html = renderProductGrid("holiday-gifts");
+  const searchCards = collections["holiday-gifts"].filter(i => !i.asin);
+  assert.ok(searchCards.length > 0 && searchCards.every(i => i.checkFor), "every holiday search card needs checkFor");
+  assert.equal(html.split('class="product-check"').length - 1, searchCards.length);
+  assert.match(html, /<\/details>\s*<p class="product-check">[^]*?<\/p>\s*<a class="button/);
+});

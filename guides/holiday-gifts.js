@@ -11,6 +11,7 @@ export const holidayGifts = [
   {
     category: "for the dog lover",
     name: "Clip-on LED collar light",
+    checkFor: "rechargeable (ideally USB-C) · clips onto the collar · water-resistant · a steady mode",
     query: "rechargeable LED dog collar clip light",
     reason:
       "From now until March the evening walk happens in the dark. A light on the collar means drivers can see the dog, and the owner can see where the dog went in an unlit field.",
@@ -19,6 +20,7 @@ export const holidayGifts = [
   {
     category: "for the dog lover",
     name: "Personalized dog stocking",
+    checkFor: "the seller's ship-by date · the dog's name spelled right",
     madeToOrder: true,
     query: "personalized dog Christmas stocking",
     reason:
@@ -37,6 +39,7 @@ export const holidayGifts = [
   {
     category: "for the flight attendant",
     name: "Home-base coordinates keychain",
+    checkFor: "coordinates, not the airport code · the base they mean, or their hometown · the seller's ship-by date",
     madeToOrder: true,
     query: "engraved coordinates keychain",
     reason:
@@ -55,6 +58,7 @@ export const holidayGifts = [
   {
     category: "for the student pilot",
     name: "First-solo shirttail display frame",
+    checkFor: "a pilot who has already soloed",
     query: "first solo shirt tail display frame",
     reason:
       "After a first solo the instructor cuts the back out of the student's shirt, writes the date and tail number on it, and pins it to the school wall. Most students take it home in a folder and never do anything with it.",
@@ -63,6 +67,7 @@ export const holidayGifts = [
   {
     category: "for the student pilot",
     name: "Etched airport-diagram glassware",
+    checkFor: "their own training field · that the seller offers it · the seller's ship-by date",
     madeToOrder: true,
     query: "airport diagram etched whiskey glass",
     reason:

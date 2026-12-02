@@ -604,6 +604,10 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
 .product-more summary:hover { color: var(--teal); }
 .product-more summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 .product-tip { font-size: .86rem !important; }
+/* A search link lands on a results page, so the card's must-haves stay
+   visible right above the button instead of folded away. */
+.product-card .product-check { margin-bottom: 1rem; color: var(--ink); font-size: .9rem; }
+.product-check strong { color: var(--navy); }
 .product-tip strong { color: var(--navy); }
 .product-card .button { margin-top: auto; width: 100%; }
 

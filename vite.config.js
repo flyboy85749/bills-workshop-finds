@@ -125,9 +125,11 @@ function prerenderProducts() {
         }
       }
 
-      if (homeArtCount !== 1) {
+      // At most once: a seasonal hero (the December holiday hero) may show the
+      // featured guide's scene in place of the home art.
+      if (homeArtCount > 1) {
         problems.push(
-          `data-home-art was injected ${homeArtCount} times, expected exactly 1`
+          `data-home-art was injected ${homeArtCount} times, expected at most 1`
         );
       }
       if (categoryIconCount !== 6) {

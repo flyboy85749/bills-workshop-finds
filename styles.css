@@ -776,3 +776,9 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
 .guide-next { margin-top: 2.5rem; }
 .guide-next h2 { margin-bottom: 0; font-size: 1.5rem; }
 .guide-next .chip-row { margin-bottom: 0; }
+
+/* December hero: a step below the default h1 so the holiday headline does
+   not take half the first screen, and the guide's own scene beside it. */
+.hero h1 { font-size: clamp(2.5rem, 5.5vw, 4.25rem); text-wrap: balance; }
+.hero-art-link { display: block; }
+.hero-art-link .guide-art { border-radius: 40px 40px 40px 10px; }

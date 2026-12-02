@@ -776,3 +776,7 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
 
 /* Home page: the categories are a row of jump chips over the guide list. */
 .category-jump { margin: 0 0 2rem; scroll-margin-top: 96px; }
+
+/* Home page Etsy block: the digital tools link is secondary in December. */
+.newsletter .newsletter-aside { margin-top: .9rem; font-size: .92rem; }
+.newsletter-aside a { color: white; text-underline-offset: .18em; }

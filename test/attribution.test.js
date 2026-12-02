@@ -253,3 +253,23 @@ test("a search card with checkFor shows it above the button; a direct card never
   assert.equal(html.split('class="product-check"').length - 1, searchCards.length);
   assert.match(html, /<\/details>\s*<p class="product-check">[^]*?<\/p>\s*<a class="button/);
 });
+
+test("holiday gifts: Prime follows the first trio and the Audible gift the third", () => {
+  const html = renderProductGrid("holiday-gifts");
+  const prime = html.indexOf('data-bounty-callout="holiday-gifts"');
+  const audible = html.indexOf('data-bounty-callout="holiday-gifts-audible-gift"');
+  assert.ok(prime > html.indexOf('id="for-the-dog-lover"') && prime < html.indexOf('id="for-the-flight-attendant"'));
+  assert.ok(audible > html.indexOf('id="for-the-student-pilot"') && audible < html.indexOf('id="for-the-teacher"'));
+});
+
+test("holiday gifts: an Etsy line closes the four groups the shop designs for, and no other", () => {
+  const html = renderProductGrid("holiday-gifts");
+  const groups = html.split('<section class="product-group"').slice(1);
+  const withEtsy = groups.filter(group => group.includes('class="group-etsy"'));
+  assert.equal(withEtsy.length, 4);
+  assert.ok(!groups.find(group => group.includes('id="for-the-first-apartment"')).includes("group-etsy"));
+  for (const group of withEtsy) {
+    assert.match(group, /data-etsy-link target="_blank" rel="noopener"/);
+    assert.ok(!/group-etsy[\s\S]*sponsored/.test(group));
+  }
+});

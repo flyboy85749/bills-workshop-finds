@@ -785,3 +785,7 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
 /* Home page Etsy block: the digital tools link is secondary in December. */
 .newsletter .newsletter-aside { margin-top: .9rem; font-size: .92rem; }
 .newsletter-aside a { color: white; text-underline-offset: .18em; }
+
+/* Holiday guide: the Etsy line under a trio whose person the shop designs for. */
+.product-group .group-etsy { margin: 1rem 0 0; color: var(--muted); font-size: .95rem; }
+.group-etsy a { color: var(--ink); font-weight: 700; text-underline-offset: .18em; }

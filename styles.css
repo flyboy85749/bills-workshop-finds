@@ -743,7 +743,10 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
    end in a dead end on phones, where the sidebar's guide links are hidden. */
 .guide-next { margin-top: 2.5rem; }
 .guide-next h2 { margin-bottom: 0; font-size: 1.5rem; }
-.guide-next .chip-row { margin-bottom: 0; }
+/* Links that leave for another guide read as links, not as the in-page
+   person chips higher up, and carry the guide's real title. */
+.guide-next-list { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; gap: 0; }
+.guide-next-list a { display: inline-block; padding: .55rem 0; color: var(--ink); font-weight: 700; text-underline-offset: .18em; }
 
 /* December hero: a step below the default h1 so the holiday headline does
    not take half the first screen, and the guide's own scene beside it. */

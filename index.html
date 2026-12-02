@@ -57,8 +57,9 @@
     <main id="main">
       <section class="hero">
         <div class="shell hero-grid">
-          <!-- December only: the hero leads with the holiday guide. Restore the
-               evergreen hero and the featured block at the Dec 18-20 swap. -->
+          <!-- December only: the hero leads with the holiday guide and shows its
+               gift-box scene. At the Dec 18-20 swap, restore the evergreen hero,
+               its data-home-art marker, and the featured block. -->
           <div>
             <h1>Holiday gifts, grouped by who you're buying for.</h1>
             <p class="hero-copy">
@@ -81,7 +82,9 @@
               >
             </div>
           </div>
-          <div data-home-art="home"></div>
+          <a class="hero-art-link" href="/holiday-gifts" tabindex="-1" aria-hidden="true">
+            <div data-guide-scene-decorative="holiday-gifts"></div>
+          </a>
         </div>
       </section>
 
@@ -132,10 +135,10 @@
               <div class="icon" data-category-icon="seasonal"></div>
               <h3>Seasonal Finds</h3>
               <p>
-                Holiday ideas with personality, including dog-lover and aviation
-                themes.
+                Holiday gifts grouped by who you're buying for, plus cozy fall
+                finds under $40.
               </p>
-              <span class="category-count">1 guide <span aria-hidden="true">↓</span></span>
+              <span class="category-count">2 guides <span aria-hidden="true">↓</span></span>
             </a>
             <a class="category-card" href="#everyday-workshop">
               <div class="icon" data-category-icon="workshop"></div>
@@ -144,7 +147,7 @@
                 Simple, useful products that reduce friction in work and
                 everyday routines.
               </p>
-              <span class="category-count">3 guides <span aria-hidden="true">↓</span></span>
+              <span class="category-count">2 guides <span aria-hidden="true">↓</span></span>
             </a>
           </div>
         </div>
@@ -275,6 +278,13 @@
                   <p>Five trios, one for each person this site is written for—the dog lover, the flight attendant, the student pilot, the teacher and the first apartment.</p>
                 </div>
               </article>
+              <article class="guide-card">
+                <div data-guide-badge="cozy-fall-finds"></div>
+                <div class="guide-card-body">
+                  <h4><a href="/cozy-fall-finds">10 Cozy Fall Finds Under $40</a></h4>
+                  <p>Warmth, light and two ways to keep a drink hot, all of it under forty dollars—plus the fiber and kelvin ratings that separate the good ones from the ones that pill.</p>
+                </div>
+              </article>
               </div>
             </section>
             <section class="guide-group" aria-labelledby="everyday-workshop">
@@ -292,13 +302,6 @@
                 <div class="guide-card-body">
                   <h4><a href="/whimsical-kitchen-finds">7 Whimsical Kitchen Finds</a></h4>
                   <p>Nesting measuring cups, mushroom grinders and a wind-up timer, judged on whether they still work as tools once the novelty wears off.</p>
-                </div>
-              </article>
-              <article class="guide-card">
-                <div data-guide-badge="cozy-fall-finds"></div>
-                <div class="guide-card-body">
-                  <h4><a href="/cozy-fall-finds">10 Cozy Fall Finds Under $40</a></h4>
-                  <p>Warmth, light and two ways to keep a drink hot, all of it under forty dollars—plus the fiber and kelvin ratings that separate the good ones from the ones that pill.</p>
                 </div>
               </article>
               </div>

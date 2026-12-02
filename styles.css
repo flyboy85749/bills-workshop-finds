@@ -575,7 +575,40 @@ body[style*="#b8536b"] { --accent-ink: #943f54; }  /* whimsical kitchen 6.30:1 *
 body[style*="#c99c54"] .product-number { color: var(--navy); }
 .product-card h3 { margin-bottom: .65rem; }
 .product-card p { color: var(--muted); font-size: .94rem; }
-.product-tip { padding-top: .7rem; border-top: 1px solid var(--line); font-size: .86rem !important; }
+.product-card .product-lead { color: var(--ink); font-size: 1rem; }
+/* The rest of the reason and the buying tip fold behind one tap so a phone
+   shows two or three gifts per screen instead of one. */
+.product-more { margin-bottom: 1rem; border-top: 1px solid var(--line); }
+.product-more summary {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  color: var(--navy);
+  font-size: .9rem;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+.product-more summary::-webkit-details-marker { display: none; }
+.product-more summary::before {
+  content: "";
+  width: .45rem;
+  height: .45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform .18s ease;
+}
+.product-more[open] summary::before { transform: rotate(45deg); }
+.product-more summary:hover { color: var(--teal); }
+.product-more summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.product-tip { font-size: .86rem !important; }
+.product-more[open] > :last-child { margin-bottom: .6rem; }
+/* A search link lands on a results page, so the card's must-haves stay
+   visible right above the button instead of folded away. */
+.product-card .product-check { margin-bottom: 1rem; color: var(--ink); font-size: .9rem; }
+.product-check strong { color: var(--navy); }
 .product-tip strong { color: var(--navy); }
 .product-card .button { margin-top: auto; width: 100%; }
 
@@ -685,6 +718,7 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
   /* Clear the header plus the strip when a section link is followed. */
   .product-group > h2, .product-card { scroll-margin-top: 148px; }
   .page-hero-copy .disclosure-note { margin-bottom: 0; }
+  .page-hero-copy .hero-list-button { margin: 1rem 0 0; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
@@ -733,3 +767,24 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
 
 /* December hero: person chips sit between the copy and the buttons. */
 .hero .chip-row { margin-bottom: 0; }
+
+/* Holiday guide: the whole list on Amazon, one tap from the hero. It sits
+   after the disclosure so the disclosure still precedes every paid link. */
+.hero-list-button { margin-bottom: 1rem; }
+
+/* After the last trio: the deeper guide for each person, so the page does not
+   end in a dead end on phones, where the sidebar's guide links are hidden. */
+.guide-next { margin-top: 2.5rem; }
+.guide-next h2 { margin-bottom: 0; font-size: 1.5rem; }
+.guide-next .chip-row { margin-bottom: 0; }
+
+/* December hero: a step below the default h1 so the holiday headline does
+   not take half the first screen, and the guide's own scene beside it. */
+.hero h1 { font-size: clamp(2.5rem, 5.5vw, 4.25rem); text-wrap: balance; }
+.hero-art-link { display: block; }
+.hero-art-link .guide-art { border-radius: 40px 40px 40px 10px; }
+/* Stacked under the copy on tablets and phones, the full-width scene would
+   push the categories a whole screen down; cap it. */
+@media (max-width: 860px) {
+  .hero-art-link { max-width: 520px; }
+}

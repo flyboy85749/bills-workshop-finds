@@ -94,7 +94,8 @@ export function groupId(category) {
 }
 
 function renderCard(item, index, tag) {
-  const label = item.asin ? `View ${item.name} on Amazon` : `See ${item.name} options on Amazon`;
+  // The accessible name starts with the visible text (WCAG 2.5.3) so voice users can say what they see.
+  const label = item.asin ? `View on Amazon: ${item.name}` : `See options on Amazon: ${item.name}`;
   const text = item.asin ? "View on Amazon" : "See options on Amazon";
   return `
     <article class="product-card" id="item-${index + 1}" data-category="${escapeHtml(item.category)}">

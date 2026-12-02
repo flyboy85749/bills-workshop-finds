@@ -17,9 +17,26 @@ function setupNavigation() {
   const button = document.querySelector("[data-menu-button]");
   const menu = document.querySelector("[data-menu]");
   if (!button || !menu) return;
-  button.addEventListener("click", () => {
-    const open = menu.classList.toggle("open");
+  const setOpen = open => {
+    menu.classList.toggle("open", open);
     button.setAttribute("aria-expanded", String(open));
+  };
+  button.addEventListener("click", () => setOpen(!menu.classList.contains("open")));
+  // "Guides" and "Categories" jump within the homepage, so a tapped link must
+  // close the menu or it stays open over the section it scrolled to.
+  menu.addEventListener("click", event => {
+    if (event.target.closest("a")) setOpen(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menu.classList.contains("open")) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+  document.addEventListener("click", event => {
+    if (menu.classList.contains("open") && !menu.contains(event.target) && !button.contains(event.target)) {
+      setOpen(false);
+    }
   });
 }
 

@@ -91,7 +91,7 @@ test("a card with an asin says View on Amazon; a search card says See options", 
     const direct = items.filter(item => item.asin).length;
     assert.equal(html.split(">View on Amazon <").length - 1, direct);
     assert.equal(html.split(">See options on Amazon <").length - 1, items.length - direct);
-    assert.match(html, /aria-label="View [^"]+ on Amazon"/);
+    assert.match(html, /aria-label="View on Amazon: [^"]+"/);
   } finally {
     items[0] = original;
   }

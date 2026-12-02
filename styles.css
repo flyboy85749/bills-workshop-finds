@@ -21,7 +21,7 @@
   --paper: #fffdf8;
   --sky: #dbeaf0;
   --teal: #2f6f73;
-  --coral: #e46f55;
+  --coral: #ad4430;  /* 5.35:1 on cream, 5.76:1 under white text, 4.67:1 on sky */
   --gold: #c99c54;
   --ink: #17324a;
   --muted: #617282;
@@ -730,3 +730,6 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* December hero: person chips sit between the copy and the buttons. */
+.hero .chip-row { margin-bottom: 0; }

@@ -604,6 +604,7 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
 .product-more summary:hover { color: var(--teal); }
 .product-more summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 .product-tip { font-size: .86rem !important; }
+.product-more[open] > :last-child { margin-bottom: .6rem; }
 /* A search link lands on a results page, so the card's must-haves stay
    visible right above the button instead of folded away. */
 .product-card .product-check { margin-bottom: 1rem; color: var(--ink); font-size: .9rem; }
@@ -782,3 +783,8 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
 .hero h1 { font-size: clamp(2.5rem, 5.5vw, 4.25rem); text-wrap: balance; }
 .hero-art-link { display: block; }
 .hero-art-link .guide-art { border-radius: 40px 40px 40px 10px; }
+/* Stacked under the copy on tablets and phones, the full-width scene would
+   push the categories a whole screen down; cap it. */
+@media (max-width: 860px) {
+  .hero-art-link { max-width: 520px; }
+}

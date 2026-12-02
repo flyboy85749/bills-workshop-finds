@@ -228,7 +228,7 @@ p { margin-top: 0; }
 .section-soft::after { bottom: -25px; border-radius: 0 0 50% 50% / 0 0 100% 100%; }
 
 .section-heading { max-width: 720px; margin-bottom: 2.5rem; }
-.section-heading p { color: var(--muted); font-size: 1.05rem; }
+.section-heading p:not(.eyebrow) { color: var(--muted); font-size: 1.05rem; }
 
 /* The seasonal feature sits right under the hero, ahead of the category
    picker, so it only needs a short lead-in of its own. */
@@ -345,28 +345,20 @@ a.chip:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 .guide-card:has(a:focus-visible) { outline: 3px solid var(--teal); outline-offset: 3px; }
 .guide-card h4 a:focus-visible { outline: none; }
 
-.category-grid, .values-grid {
+.values-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
 }
 
-.category-card, .value-card {
+.value-card {
   padding: 1.7rem;
   border: 1px solid rgba(16, 42, 67, .12);
   border-radius: 20px;
   background: rgba(255,255,255,.66);
 }
 
-.category-card .icon { margin-bottom: 1rem; line-height: 0; }
-.category-icon { width: 46px; height: 46px; display: block; }
 
-.category-card:nth-of-type(1) .icon { color: var(--navy); }
-.category-card:nth-of-type(2) .icon { color: var(--gold); }
-.category-card:nth-of-type(3) .icon { color: var(--coral); }
-.category-card:nth-of-type(4) .icon { color: var(--teal); }
-.category-card:nth-of-type(5) .icon { color: #7b5ea7; }
-.category-card:nth-of-type(6) .icon { color: #b4552f; }
 
 .value-number {
   display: inline-grid;
@@ -383,9 +375,9 @@ a.chip:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
   font-weight: 700;
 }
 
-.category-card p, .value-card p { color: var(--muted); margin-bottom: 0; }
+.value-card p { color: var(--muted); margin-bottom: 0; }
 
-.guide-card, .category-card, .value-card {
+.guide-card, .value-card {
   border-color: rgba(201, 156, 84, .3);
   background: var(--paper);
   box-shadow: 0 2px 0 rgba(16, 42, 67, .04);
@@ -393,26 +385,6 @@ a.chip:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 
 /* Category cards link to their group in the guide list, so only they lift
    on hover; the value cards are plain text and stay still. */
-.category-card {
-  display: flex;
-  flex-direction: column;
-  color: inherit;
-  text-decoration: none;
-  transition: transform .18s ease, box-shadow .18s ease;
-}
-.category-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(16, 42, 67, .1);
-}
-.category-card:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
-.category-count {
-  margin-top: auto;
-  padding-top: 1rem;
-  color: var(--teal);
-  font-size: .9rem;
-  font-weight: 800;
-}
-.category-card:hover .category-count { text-decoration: underline; text-underline-offset: .18em; }
 
 .product-card { transition: transform .18s ease, box-shadow .18s ease; }
 .product-card:hover {
@@ -671,7 +643,7 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
 @media (max-width: 860px) {
   .hero-grid, .featured-guide, .guide-layout, .newsletter, .page-hero-grid { grid-template-columns: 1fr; }
   .page-hero-copy { order: -1; }
-  .category-grid, .values-grid, .guide-card-grid { grid-template-columns: repeat(2, 1fr); }
+  .values-grid, .guide-card-grid { grid-template-columns: repeat(2, 1fr); }
   .toc { order: -1; }
 
   /* Guides in one column (tablet and phone): the decorative scene is
@@ -743,7 +715,7 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
   .brand-text { font-size: .9rem; }
   .hero { padding-top: 3.5rem; }
   .hero-actions .button { width: 100%; }
-  .category-grid, .values-grid, .product-grid, .guide-card-grid, .footer-grid { grid-template-columns: 1fr; }
+  .values-grid, .product-grid, .guide-card-grid, .footer-grid { grid-template-columns: 1fr; }
   .featured-visual { min-height: 310px; }
   .footer-grid { gap: 1.2rem; }
   .section { padding: 3rem 0; }
@@ -752,11 +724,6 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
   /* Tighter chips so three people fit across a phone strip. */
   .toc { gap: .4rem; }
   .toc a { padding: 0 .7rem; font-size: .86rem; }
-  .category-card { padding: 1.25rem; }
-  .category-card .icon { margin-bottom: .6rem; }
-  .category-card .category-icon { width: 36px; height: 36px; }
-  .category-card h3 { margin-bottom: .4rem; }
-  .category-count { padding-top: .6rem; }
   .product-grid { gap: .9rem; }
 
 }
@@ -788,3 +755,28 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
 @media (max-width: 860px) {
   .hero-art-link { max-width: 520px; }
 }
+
+/* Holiday guide: the five people are tappable in the hero, before the
+   disclosure; they jump within the page, so no paid link comes first. */
+.hero-people { margin: 0 0 1.25rem; }
+/* A guide with no intro paragraph starts its first group right under the
+   strip, instead of stacking the section padding and the groups margin. */
+.guide-layout article > .product-groups:first-child { margin-top: 0; }
+@media (max-width: 680px) {
+  /* One line of disclosure on phones; the full wording is a tap away. */
+  .disclosure-extra { display: none; }
+  .page-hero-copy .disclosure-note { padding: .7rem .9rem; }
+}
+@media (max-width: 680px) {
+  /* Callouts between gift groups: less chrome on phones so the next group
+     arrives sooner. */
+  .bounty-callout { padding: 1.15rem 1.1rem; }
+  .bounty-callout h2 { font-size: 1.3rem; }
+}
+
+/* Home page: the categories are a row of jump chips over the guide list. */
+.category-jump { margin: 0 0 2rem; scroll-margin-top: 96px; }
+
+/* Home page Etsy block: the digital tools link is secondary in December. */
+.newsletter .newsletter-aside { margin-top: .9rem; font-size: .92rem; }
+.newsletter-aside a { color: white; text-underline-offset: .18em; }

@@ -62,7 +62,7 @@ export const BOUNTIES = {
     body:
       "Everyone this page is written for spends hours with their hands busy and their ears free: the crew van, the drive to the airport, the commute, the dog walk. An Audible gift membership gives them a set number of months of audiobooks to choose for themselves, so you do not have to guess what they have already read.",
     fine: "Gift plans run from one to twelve months. Check the plan details and delivery options on Amazon before buying.",
-    cta: "See Audible gift memberships"
+    cta: "See Audible gift plans"
   }
 };
 
@@ -79,8 +79,10 @@ export const PLACEMENTS = {
   "adventure-travel-essentials": "audible-trial",
   "holiday-gifts": {
     bounty: "prime-trial",
+    // One line: the made-to-order flags and "Check for" lines on the cards
+    // already say to order those first and check the seller's ship-by date.
     body:
-      "Three gifts on this list are made to order, and their cards are marked that way. Order those first and check each seller's ship-by date, because the maker sets it, not Amazon. The rest are stock items. If you are not a Prime member, a free trial gets you Prime's faster free shipping on eligible items while you finish the list."
+      "Not a Prime member? A free trial gets you Prime's faster free shipping on eligible items while you finish the list."
   },
   "holiday-gifts-audible-gift": { guide: "holiday-gifts", bounty: "audible-gift" },
   "first-apartment-tools": {

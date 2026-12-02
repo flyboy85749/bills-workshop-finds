@@ -759,6 +759,11 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
 /* Holiday guide: the five people are tappable in the hero, before the
    disclosure; they jump within the page, so no paid link comes first. */
 .hero-people { margin: 0 0 1.25rem; }
+/* On phones the sticky person strip carries the same five links one scroll
+   later, so the hero drops its copy and the list button reaches screen one. */
+@media (max-width: 860px) { .hero-people { display: none; } }
+/* The homepage's "See all 15 gifts" lands here: the disclosure, then the list. */
+#gifts { scroll-margin-top: 96px; }
 /* A guide with no intro paragraph starts its first group right under the
    strip, instead of stacking the section padding and the groups margin. */
 .guide-layout article > .product-groups:first-child { margin-top: 0; }

@@ -713,6 +713,7 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
   /* Clear the header plus the strip when a section link is followed. */
   .product-group > h2, .product-card { scroll-margin-top: 148px; }
   .page-hero-copy .disclosure-note { margin-bottom: 0; }
+  .page-hero-copy .hero-list-button { margin: 1rem 0 0; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
@@ -761,3 +762,13 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
 
 /* December hero: person chips sit between the copy and the buttons. */
 .hero .chip-row { margin-bottom: 0; }
+
+/* Holiday guide: the whole list on Amazon, one tap from the hero. It sits
+   after the disclosure so the disclosure still precedes every paid link. */
+.hero-list-button { margin-bottom: 1rem; }
+
+/* After the last trio: the deeper guide for each person, so the page does not
+   end in a dead end on phones, where the sidebar's guide links are hidden. */
+.guide-next { margin-top: 2.5rem; }
+.guide-next h2 { margin-bottom: 0; font-size: 1.5rem; }
+.guide-next .chip-row { margin-bottom: 0; }

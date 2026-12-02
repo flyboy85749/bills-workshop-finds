@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { SITE, TRACKING_IDS, PER_GUIDE_TRACKING, amazonTagFor } from "../site.js";
-import { collections, amazonUrl, amazonProductUrl, productUrl, renderProductGrid, GROUPED_GUIDES, groupId } from "../products.js";
+import { collections, amazonUrl, amazonProductUrl, productUrl, renderProductGrid, GROUPED_GUIDES, groupId, splitLead } from "../products.js";
 import { clickProperties, guideFromPath, trackAmazonClicks, CLICK_EVENT } from "../clicks.js";
 import { buildSitemapXml, pagePath, pageUrl } from "../sitemap.js";
 
@@ -229,4 +229,19 @@ test("guides that are not grouped still render a flat grid", () => {
 test("groupId turns a category into a stable heading id", () => {
   assert.equal(groupId("for the dog lover"), "for-the-dog-lover");
   assert.equal(groupId("For the first place!"), "for-the-first-place");
+});
+
+// --- card density -----------------------------------------------------------
+
+test("splitLead keeps the first sentence visible and folds the rest", () => {
+  assert.deepEqual(splitLead("One sentence only."), ["One sentence only.", ""]);
+  assert.deepEqual(splitLead("First one. Second one. Third."), ["First one.", "Second one. Third."]);
+});
+
+test("every card folds its tip behind a Buying tips summary", () => {
+  for (const [key, items] of Object.entries(collections)) {
+    const html = renderProductGrid(key);
+    assert.equal(html.split('<details class="product-more">').length - 1, items.length, key);
+    assert.equal(html.split("What to look for:").length - 1, items.length, key);
+  }
 });

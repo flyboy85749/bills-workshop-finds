@@ -93,10 +93,18 @@ export function groupId(category) {
   return String(category).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
+export function splitLead(text) {
+  const at = text.search(/(?<=[.!?])\s+(?=[A-Z"“])/);
+  return at === -1 ? [text, ""] : [text.slice(0, at), text.slice(at).trim()];
+}
+
 function renderCard(item, index, tag) {
   // The accessible name starts with the visible text (WCAG 2.5.3) so voice users can say what they see.
   const label = item.asin ? `View on Amazon: ${item.name}` : `See options on Amazon: ${item.name}`;
   const text = item.asin ? "View on Amazon" : "See options on Amazon";
+  // Phones show one gift per screen when every card is fully expanded, so the
+  // card leads with the first sentence of the reason and folds the rest.
+  const [lead, rest] = splitLead(item.reason);
   return `
     <article class="product-card" id="item-${index + 1}" data-category="${escapeHtml(item.category)}">
       <div class="product-meta">
@@ -104,8 +112,12 @@ function renderCard(item, index, tag) {
         <span class="product-flag">Made to order: order first</span>` : ""}
       </div>
       <h3>${escapeHtml(item.name)}</h3>
-      <p>${escapeHtml(item.reason)}</p>
-      <p class="product-tip"><strong>What to look for:</strong> ${escapeHtml(item.tip)}</p>
+      <p class="product-lead">${escapeHtml(lead)}</p>
+      <details class="product-more">
+        <summary>${rest ? "More and buying tips" : "Buying tips"}</summary>${rest ? `
+        <p>${escapeHtml(rest)}</p>` : ""}
+        <p class="product-tip"><strong>What to look for:</strong> ${escapeHtml(item.tip)}</p>
+      </details>
       <a class="button button-primary" href="${escapeHtml(productUrl(item, tag))}" target="_blank" rel="sponsored nofollow noopener" data-amazon-item="${escapeHtml(item.name)}" data-amazon-position="${index + 1}" aria-label="${escapeHtml(label)}">${text} <span aria-hidden="true">↗</span></a>
     </article>
   `.trim();

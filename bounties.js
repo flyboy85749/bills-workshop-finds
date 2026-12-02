@@ -62,7 +62,7 @@ export const BOUNTIES = {
     body:
       "Everyone this page is written for spends hours with their hands busy and their ears free: the crew van, the drive to the airport, the commute, the dog walk. An Audible gift membership gives them a set number of months of audiobooks to choose for themselves, so you do not have to guess what they have already read.",
     fine: "Gift plans run from one to twelve months. Check the plan details and delivery options on Amazon before buying.",
-    cta: "See Audible gift memberships"
+    cta: "See Audible gift plans"
   }
 };
 

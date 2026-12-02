@@ -800,3 +800,9 @@ body[style*="#c99c54"] .product-number { color: var(--navy); }
   .disclosure-extra { display: none; }
   .page-hero-copy .disclosure-note { padding: .7rem .9rem; }
 }
+@media (max-width: 680px) {
+  /* Callouts between gift groups: less chrome on phones so the next group
+     arrives sooner. */
+  .bounty-callout { padding: 1.15rem 1.1rem; }
+  .bounty-callout h2 { font-size: 1.3rem; }
+}

@@ -79,8 +79,10 @@ export const PLACEMENTS = {
   "adventure-travel-essentials": "audible-trial",
   "holiday-gifts": {
     bounty: "prime-trial",
+    // One line: the made-to-order flags and "Check for" lines on the cards
+    // already say to order those first and check the seller's ship-by date.
     body:
-      "Three gifts on this list are made to order, and their cards are marked that way. Order those first and check each seller's ship-by date, because the maker sets it, not Amazon. The rest are stock items. If you are not a Prime member, a free trial gets you Prime's faster free shipping on eligible items while you finish the list."
+      "Not a Prime member? A free trial gets you Prime's faster free shipping on eligible items while you finish the list."
   },
   "holiday-gifts-audible-gift": { guide: "holiday-gifts", bounty: "audible-gift" },
   "first-apartment-tools": {

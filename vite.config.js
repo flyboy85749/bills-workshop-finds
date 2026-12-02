@@ -132,9 +132,12 @@ function prerenderProducts() {
           `data-home-art was injected ${homeArtCount} times, expected at most 1`
         );
       }
-      if (categoryIconCount !== 6) {
+      // The home page's six category cards became a row of jump chips
+      // (December 2026), so category icons are optional; more than six still
+      // means a duplicated marker.
+      if (categoryIconCount > 6) {
         problems.push(
-          `data-category-icon was injected ${categoryIconCount} times, expected exactly 6`
+          `data-category-icon was injected ${categoryIconCount} times, expected at most 6`
         );
       }
 

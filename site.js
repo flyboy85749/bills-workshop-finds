@@ -2,7 +2,9 @@ export const SITE = {
   url: "https://finds.billsworkshopcompany.com",
   amazonTag: "billsworkshop-20",
   etsyShop: "https://www.etsy.com/shop/BillsWorkshopCompany",
-  digitalTools: "https://billsworkshopcompany.com"
+  digitalTools: "https://billsworkshopcompany.com",
+  // Cloudflare Web Analytics site token. Public: it ships in every page.
+  webAnalyticsToken: "9fc8aab1a024464784661ec765b6df14"
 };
 
 /*

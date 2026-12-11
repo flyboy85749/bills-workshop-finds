@@ -365,6 +365,9 @@ if (sitemap) {
     const canonical = page.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/s)?.[1]
       ?? page.match(/<link[^>]*href="([^"]+)"[^>]*rel="canonical"/s)?.[1];
     const url = pageUrl(SITE.url, file);
+    if (!page.includes("static.cloudflareinsights.com/beacon.min.js") || !page.includes(SITE.webAnalyticsToken)) {
+      failures.push(`dist/${file}: missing the Cloudflare Web Analytics beacon`);
+    }
     if (!canonical) {
       failures.push(`dist/${file}: has no canonical link`);
     } else if (canonical !== url) {

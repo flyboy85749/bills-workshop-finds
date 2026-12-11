@@ -1,9 +1,9 @@
 import { SITE } from "./site.js";
 import { trackAmazonClicks, sendClick } from "./clicks.js";
 
-// Pageviews come from Cloudflare Web Analytics, which Cloudflare Pages
-// injects on its own once it is enabled on the project; nothing loads it here.
-// Amazon clicks go to the /api/click Pages Function (see clicks.js).
+// Pageviews come from Cloudflare Web Analytics, whose beacon the build adds
+// to every page (vite.config.js). Amazon clicks go to the /api/click Pages
+// Function (see clicks.js).
 trackAmazonClicks(document, sendClick);
 
 function hydrateLinks() {

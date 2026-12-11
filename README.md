@@ -57,8 +57,10 @@ GROUP BY guide, kind, item
 ORDER BY clicks DESC
 ```
 
-Pageviews come from Cloudflare Web Analytics, enabled on the Pages project (Metrics → Web
-Analytics); Pages injects its script, so there is nothing to load in the code.
+Pageviews come from Cloudflare Web Analytics. Pages did not inject the beacon on its own even with
+Web Analytics enabled on the project, so the `web-analytics` plugin in `vite.config.js` adds it to
+every built page, using the site token in `SITE.webAnalyticsToken`. `verify-build.mjs` fails if a
+page is missing it.
 
 ### Specific products
 

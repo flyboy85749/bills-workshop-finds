@@ -168,9 +168,28 @@ function generateSitemap() {
   };
 }
 
+// Cloudflare Web Analytics beacon on every built page. Pages is meant to inject
+// it once Web Analytics is enabled on the project, but it did not, so the
+// build adds it. Build only: local dev and preview send no pageviews.
+function webAnalytics() {
+  return {
+    name: "web-analytics",
+    apply: "build",
+    transformIndexHtml: () => [{
+      tag: "script",
+      attrs: {
+        defer: true,
+        src: "https://static.cloudflareinsights.com/beacon.min.js",
+        "data-cf-beacon": JSON.stringify({ token: SITE.webAnalyticsToken })
+      },
+      injectTo: "body"
+    }]
+  };
+}
+
 export default defineConfig({
   appType: "mpa",
-  plugins: [prerenderProducts(), generateSitemap()],
+  plugins: [prerenderProducts(), generateSitemap(), webAnalytics()],
   build: {
     rollupOptions: {
       input: {

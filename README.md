@@ -58,7 +58,10 @@ ORDER BY clicks DESC
 ```
 
 Pageviews come from Cloudflare Web Analytics, enabled on the Pages project (Metrics → Web
-Analytics); Pages injects its script, so there is nothing to load in the code.
+Analytics); Pages injects its script, so there is nothing to load in the code. The script is added
+at build time, so after enabling (or re-enabling) it, push a new commit to get a fresh production build (a "Retry deployment" did
+not produce one when this was set up). Don't also add the snippet by hand, or every
+pageview counts twice.
 
 ### Specific products
 

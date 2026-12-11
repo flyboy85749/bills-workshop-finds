@@ -6,11 +6,19 @@
   "this guide gets traffic and nobody acts on it". Amazon's own reports can
   only show what happened after the click.
 
-  Sent as one Vercel Web Analytics custom event, "Amazon click", so the
-  dashboard can break it down by any property below.
+  Each click is beaconed to /api/click, a Cloudflare Pages Function
+  (functions/api/click.js) that writes it to Workers Analytics Engine as one
+  "Amazon click" data point, so it can be broken down by any property below.
 */
 
 export const CLICK_EVENT = "Amazon click";
+export const CLICK_ENDPOINT = "/api/click";
+
+const KINDS = new Set(["product", "list", "bounty"]);
+const SLUG = /^[a-z0-9-]{1,64}$/;
+// Product names are prose ("Snuffle mat", "Kids' apron"), so items only need
+// to be short and free of control characters.
+const ITEM = /^[^\p{Cc}]{1,200}$/u;
 
 // link.amazon is Amazon's newer shortlink domain, used alongside amzn.to.
 const SHORTLINK_HOSTS = new Set(["amzn.to", "www.amzn.to", "link.amazon"]);
@@ -85,4 +93,36 @@ export function trackAmazonClicks(doc, track) {
   };
   doc.addEventListener("click", handler);
   doc.addEventListener("auxclick", handler);
+}
+
+/**
+ * Send one click to CLICK_ENDPOINT. sendBeacon survives the page being
+ * backgrounded by the new tab, and needs no response.
+ */
+export function sendClick(name, properties, nav = globalThis.navigator) {
+  if (!nav?.sendBeacon) return;
+  const body = JSON.stringify({ event: name, ...properties });
+  nav.sendBeacon(CLICK_ENDPOINT, new Blob([body], { type: "application/json" }));
+}
+
+/**
+ * The Analytics Engine data point for a beaconed click body, or null when the
+ * body is not a well-formed click event. The endpoint is public, so this is
+ * the only gate on what reaches the dataset.
+ *
+ * blob1 guide, blob2 kind, blob3 item; double1 position (-1 when none).
+ */
+export function clickDataPoint(body) {
+  if (!body || typeof body !== "object") return null;
+  const { event, guide, kind, item, position } = body;
+  if (event !== CLICK_EVENT) return null;
+  if (typeof guide !== "string" || !SLUG.test(guide)) return null;
+  if (!KINDS.has(kind)) return null;
+  if (typeof item !== "string" || !ITEM.test(item)) return null;
+  if (position !== null && !(Number.isInteger(position) && position >= 0 && position < 1000)) return null;
+  return {
+    indexes: [guide],
+    blobs: [guide, kind, item],
+    doubles: [position ?? -1]
+  };
 }

@@ -1,12 +1,10 @@
-import { inject, track } from '@vercel/analytics';
 import { SITE } from "./site.js";
-import { trackAmazonClicks } from "./clicks.js";
+import { trackAmazonClicks, sendClick } from "./clicks.js";
 
-// Vercel Web Analytics. This only reports anything once Web Analytics is
-// enabled on the bills-workshop-finds project in the Vercel dashboard;
-// until then the beacon script 404s and every pageview and event is lost.
-inject();
-trackAmazonClicks(document, track);
+// Pageviews come from Cloudflare Web Analytics, which Cloudflare Pages
+// injects on its own once it is enabled on the project; nothing loads it here.
+// Amazon clicks go to the /api/click Pages Function (see clicks.js).
+trackAmazonClicks(document, sendClick);
 
 function hydrateLinks() {
   document.querySelectorAll("[data-etsy-link]").forEach(link => link.href = SITE.etsyShop);

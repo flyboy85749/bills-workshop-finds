@@ -39,10 +39,26 @@ A new guide needs a `TRACKING_IDS` entry; `test/attribution.test.js` fails witho
 
 ### Click analytics
 
-`main.js` sends a Vercel Web Analytics custom event, **Amazon click**, for every click or
-middle-click on an Amazon link, with `guide`, `kind` (`product` or `list`), `item` and `position`.
-The decision logic is in `clicks.js`. Nothing is recorded until Web Analytics is enabled on the
-`bills-workshop-finds` project in the Vercel dashboard (Analytics tab).
+`main.js` beacons an **Amazon click** event to `/api/click` for every click or middle-click on an
+Amazon link, with `guide`, `kind` (`product`, `list` or `bounty`), `item` and `position`. The
+decision logic and the server-side validation are both in `clicks.js`.
+
+`/api/click` is a Cloudflare Pages Function (`functions/api/click.js`). It writes each click to the
+Workers Analytics Engine dataset bound as `CLICKS` in the Pages project (Settings → Bindings →
+Analytics Engine, dataset `finds_clicks`): `blob1` guide, `blob2` kind, `blob3` item, `double1`
+position (`-1` for none). Without the binding, clicks are accepted and dropped. Query them with the
+Analytics Engine SQL API, for example:
+
+```sql
+SELECT blob1 AS guide, blob2 AS kind, blob3 AS item, SUM(_sample_interval) AS clicks
+FROM finds_clicks
+WHERE timestamp > NOW() - INTERVAL '30' DAY
+GROUP BY guide, kind, item
+ORDER BY clicks DESC
+```
+
+Pageviews come from Cloudflare Web Analytics, enabled on the Pages project (Metrics → Web
+Analytics); Pages injects its script, so there is nothing to load in the code.
 
 ### Specific products
 
@@ -91,15 +107,29 @@ when its text is well under.
 
 ## Deployment
 
-Hosted on Vercel as project `bills-workshop-finds` (team `billchristianwebs-projects`), live at https://finds.billsworkshopcompany.com.
+Hosted on Cloudflare Pages (free plan, which allows commercial use) as project
+`bills-workshop-finds`, live at https://finds.billsworkshopcompany.com.
 
-Pushing to `main` deploys to production automatically; pull requests get preview URLs. Preview and `*.vercel.app` URLs sit behind team SSO — the custom domain is public.
+Pushing to `main` deploys to production automatically; other branches get preview URLs on
+`*.pages.dev`. Build command `npm run build`, output directory `dist`; `.node-version` pins Node 24.
+The free plan allows 500 builds a month, shared by every Pages project on the account.
 
-`vercel.json` is the single source of truth for host config: clean (extensionless) URLs, four security headers, and a one-year immutable cache for Vite's content-hashed assets in `/assets/`. Build command and output directory come from Vercel's Vite framework preset.
+Host config lives in two places:
 
-Because pages are served without the `.html` extension, internal links and canonical tags must use extensionless paths.
+- `public/_headers` (copied to `dist/_headers`): four security headers on every path, and a
+  one-year immutable cache for Vite's content-hashed assets in `/assets/`. `verify-build.mjs` fails
+  if it is missing from the build.
+- `functions/`: the `/api/click` endpoint (see Click analytics). Pages routes only `/api/*` to
+  Functions, so static pages never invoke one.
 
-`sitemap.xml` is generated at build time from `rollupOptions.input` in `vite.config.js` (see `sitemap.js`), so every built page is listed automatically. `verify-build.mjs` fails if the sitemap and the built pages disagree, or if any page's canonical differs from its sitemap URL. The files in `dist/` keep their `.html` names — Vercel maps the clean path to them at request time.
+Clean URLs are built in: Pages serves `about.html` at `/about` and redirects `/about.html` there.
+Because pages are served without the `.html` extension, internal links and canonical tags must use
+extensionless paths.
+
+`sitemap.xml` is generated at build time from `rollupOptions.input` in `vite.config.js` (see `sitemap.js`), so every built page is listed automatically. `verify-build.mjs` fails if the sitemap and the built pages disagree, or if any page's canonical differs from its sitemap URL. The files in `dist/` keep their `.html` names — Pages maps the clean path to them at request time.
+
+`vercel.json` is left over from the Vercel hosting and stays until the domain has moved to
+Cloudflare; then delete it.
 
 Design and implementation notes for the deployment live in `docs/superpowers/`.
 

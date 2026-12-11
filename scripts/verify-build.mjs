@@ -373,6 +373,17 @@ if (sitemap) {
   }
 }
 
+// Cloudflare Pages reads headers from dist/_headers, copied from public/.
+// Without it the security headers and the asset cache silently disappear.
+try {
+  const headers = readFileSync("dist/_headers", "utf8");
+  for (const rule of ["X-Content-Type-Options: nosniff", "/assets/*", "immutable"]) {
+    if (!headers.includes(rule)) failures.push(`dist/_headers: missing "${rule}"`);
+  }
+} catch {
+  failures.push("dist/_headers: missing. public/_headers was not copied into the build.");
+}
+
 if (failures.length > 0) {
   console.error("verify-build FAILED:");
   for (const failure of failures) console.error(`  - ${failure}`);
